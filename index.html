@@ -1,0 +1,2864 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edmond Chen Qian Liang — BITM Portfolio | Developer × 3D Creator</title>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            slateBg: '#0B1120',
+            slateCard: '#131C31',
+            slateBorder: '#1E293B',
+            cyanAccent: '#38BDF8',
+            violetAccent: '#A78BFA',
+          },
+          borderRadius: {
+            xl: '0.875rem',
+            '2xl': '1.125rem',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 60-30-10 Design Tokens (Dark default & Light mode) */
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-hover: #F1F5F9;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --accent: #0284C7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --accent-3d: #7C3AED;
+      --accent-3d-soft: rgba(124, 58, 237, 0.1);
+      --nav-glass: rgba(248, 250, 252, 0.82);
+    }
+
+    html.dark {
+      --bg: #0B1120;
+      --surface: #131C31;
+      --surface-hover: #18243E;
+      --border: #1E293B;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --accent: #38BDF8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-3d: #A78BFA;
+      --accent-3d-soft: rgba(167, 139, 250, 0.14);
+      --nav-glass: rgba(11, 17, 32, 0.82);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .surface-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+    }
+
+    .surface-card-hover:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -12px rgba(56, 189, 248, 0.18);
+    }
+
+    .nav-glass {
+      background-color: var(--nav-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    .accent-bg-soft {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .accent-3d-text {
+      color: var(--accent-3d);
+    }
+
+    .accent-3d-bg-soft {
+      background-color: var(--accent-3d-soft);
+      color: var(--accent-3d);
+    }
+
+    .text-muted-custom {
+      color: var(--text-muted);
+    }
+
+    .border-custom {
+      border-color: var(--border);
+    }
+
+    /* Subtle page fade transition */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-enter {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Status pulse */
+    @keyframes statusPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.6); opacity: 0; }
+    }
+    .pulse-ring::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #10B981;
+      animation: statusPulse 2s ease-out infinite;
+    }
+
+    /* Subtle grid background on hero */
+    .hero-grid {
+      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Range input styling for Blender slider */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].studio-slider::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--border);
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: var(--accent-3d);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.45);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.5);
+    }
+
+    /* Clean Print CSS for CV Preview Modal */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #cvPrintArea, #cvPrintArea * {
+        visibility: visible !important;
+      }
+      #cvPrintArea {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        padding: 24px !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-500/30">
+
+  <!-- ==================== STICKY GLASSMORPHIC NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 nav-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand Logo -->
+        <a href="#/home" class="flex items-center gap-2.5 group shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-lg p-1">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-violet-500 text-white font-extrabold text-sm flex items-center justify-center shadow-sm tracking-tight">
+            EC.
+          </span>
+          <span class="hidden sm:inline font-bold tracking-tight text-base">Edmond Chen</span>
+        </a>
+
+        <!-- Center Navigation Links (Desktop) -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+          <a href="#/home" data-nav="home" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">Home</a>
+          <a href="#/about" data-nav="about" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">About</a>
+          <a href="#/academic" data-nav="academic" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">Academic</a>
+
+          <!-- Work Dropdown -->
+          <div class="relative" id="workDropdownWrapper">
+            <button id="workDropdownBtn" type="button" aria-haspopup="true" aria-expanded="false"
+              class="nav-link flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
+              <span>Work</span>
+              <svg class="w-3.5 h-3.5 transition-transform duration-200" id="workDropdownChevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="workDropdownMenu" class="hidden absolute left-0 mt-2 w-72 rounded-2xl surface-card shadow-2xl p-2 z-50">
+              <a href="#/work/software" data-nav="software" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-500/10 transition-colors">
+                <span class="w-8 h-8 rounded-lg accent-bg-soft flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </span>
+                <span>
+                  <span class="block text-sm font-semibold">Software &amp; Systems</span>
+                  <span class="block text-xs text-muted-custom mt-0.5">C++, MySQL, Java UML &amp; DB</span>
+                </span>
+              </a>
+              <a href="#/work/networking" data-nav="networking" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-500/10 transition-colors">
+                <span class="w-8 h-8 rounded-lg accent-bg-soft flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                </span>
+                <span>
+                  <span class="block text-sm font-semibold">Networking &amp; Linux</span>
+                  <span class="block text-xs text-muted-custom mt-0.5">Fedora 44, DHCP &amp; Topology</span>
+                </span>
+              </a>
+              <a href="#/work/creative" data-nav="creative" class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-500/10 transition-colors">
+                <span class="w-8 h-8 rounded-lg accent-3d-bg-soft flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                </span>
+                <span>
+                  <span class="block text-sm font-semibold">Creative, 3D &amp; Interactive</span>
+                  <span class="block text-xs text-muted-custom mt-0.5">Blender, Roblox, UI &amp; Video</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <a href="#/contact" data-nav="contact" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Utility Controls -->
+        <div class="flex items-center gap-2">
+          <!-- Command Palette Trigger (Ctrl+K) -->
+          <button id="cmdPaletteBtn" type="button" title="Quick Search (Ctrl+K)"
+            class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-custom hover:border-sky-400/60 text-xs text-muted-custom transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="hidden md:inline font-mono-code text-[11px]">Ctrl+K</span>
+          </button>
+
+          <!-- View Mode Toggle Pill: Detailed / Quick Scan -->
+          <button id="densityToggleBtn" type="button" title="Toggle Card Density: Detailed vs Quick Scan"
+            class="hidden sm:flex items-center p-0.5 rounded-lg border border-custom bg-slate-500/5 text-[11px] font-semibold">
+            <span id="densityDetailedLabel" class="px-2 py-1 rounded-md transition-colors">Detailed</span>
+            <span id="densityScanLabel" class="px-2 py-1 rounded-md transition-colors text-muted-custom">Quick Scan</span>
+          </button>
+
+          <!-- Theme Toggle Icon Button -->
+          <button id="themeToggleBtn" type="button" aria-label="Toggle Light/Dark Mode"
+            class="p-2 rounded-lg border border-custom hover:border-sky-400/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
+            <!-- Sun (shown in dark mode) -->
+            <svg id="iconSun" class="w-4 h-4 text-amber-400 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <!-- Moon (shown in light mode) -->
+            <svg id="iconMoon" class="w-4 h-4 text-slate-700 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobileMenuBtn" type="button" aria-label="Open Navigation Menu"
+            class="lg:hidden p-2 rounded-lg border border-custom hover:border-sky-400/60 transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="hidden lg:hidden border-t border-custom px-4 py-4 space-y-1.5" style="background-color: var(--surface);">
+      <a href="#/home" data-nav="home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">Home</a>
+      <a href="#/about" data-nav="about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">About &amp; Qualities</a>
+      <a href="#/academic" data-nav="academic" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">Academic &amp; Toolkit</a>
+      <div class="pt-1 pb-1 px-3 text-[11px] font-mono-code uppercase tracking-wider text-muted-custom">Work Showcase</div>
+      <a href="#/work/software" data-nav="software" class="mobile-nav-link block pl-6 pr-3 py-2 rounded-lg text-sm font-medium">Software &amp; Systems</a>
+      <a href="#/work/networking" data-nav="networking" class="mobile-nav-link block pl-6 pr-3 py-2 rounded-lg text-sm font-medium">Networking &amp; Linux</a>
+      <a href="#/work/creative" data-nav="creative" class="mobile-nav-link block pl-6 pr-3 py-2 rounded-lg text-sm font-medium">Creative, 3D &amp; Interactive</a>
+      <a href="#/contact" data-nav="contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium">Contact &amp; Connect</a>
+      <div class="pt-3 mt-2 border-t border-custom flex items-center justify-between gap-2">
+        <button id="mobileDensityBtn" type="button" class="flex-1 py-2 px-3 rounded-lg border border-custom text-xs font-semibold">
+          Mode: <span id="mobileDensityLabel">Detailed</span>
+        </button>
+        <button id="mobileCmdBtn" type="button" class="flex-1 py-2 px-3 rounded-lg accent-bg-soft text-xs font-semibold">
+          Search (Ctrl+K)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== BREADCRUMB STRIP (Sub-Pages) ==================== -->
+  <div id="breadcrumbStrip" class="hidden border-b border-custom" style="background-color: var(--surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between text-xs">
+      <div id="breadcrumbTrail" class="flex items-center gap-2 text-muted-custom font-mono-code"></div>
+      <div id="breadcrumbPageBadge" class="font-mono-code text-[11px] px-2 py-0.5 rounded-md accent-bg-soft"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN DYNAMIC PAGE VIEW ==================== -->
+  <main id="appRoot" class="flex-1 w-full"></main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-custom mt-16" style="background-color: var(--surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-violet-500 text-white font-extrabold text-xs flex items-center justify-center">EC.</span>
+            <span class="font-bold text-base">Edmond Chen Qian Liang</span>
+          </div>
+          <p class="text-sm text-muted-custom max-w-md leading-relaxed">
+            BITM (S1G1) student at FTMK, Universiti Teknikal Malaysia Melaka (UTeM). Designing practical software systems, reliable Linux networks, and expressive 3D interactive media.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-xs font-mono-code uppercase tracking-wider text-muted-custom mb-3">Navigation</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#/home" class="hover:text-sky-400 transition-colors">Home</a></li>
+            <li><a href="#/about" class="hover:text-sky-400 transition-colors">About &amp; Qualities</a></li>
+            <li><a href="#/academic" class="hover:text-sky-400 transition-colors">Academic &amp; Toolkit</a></li>
+            <li><a href="#/contact" class="hover:text-sky-400 transition-colors">Contact &amp; Connect</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs font-mono-code uppercase tracking-wider text-muted-custom mb-3">Work Domains</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#/work/software" class="hover:text-sky-400 transition-colors">Software &amp; Systems</a></li>
+            <li><a href="#/work/networking" class="hover:text-sky-400 transition-colors">Networking &amp; Linux</a></li>
+            <li><a href="#/work/creative" class="hover:text-violet-400 transition-colors">Creative, 3D &amp; Interactive</a></li>
+            <li><button type="button" onclick="openCvModal()" class="hover:text-sky-400 transition-colors text-left">Preview Printable CV</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-custom flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-custom">
+        <p>© 2026 Edmond Chen Qian Liang · Built for UTeM HCI Individual Project &amp; Career Portfolio</p>
+        <div class="flex items-center gap-3 font-mono-code">
+          <span id="footerPageCounter" class="px-2.5 py-1 rounded-md border border-custom">Page 01 / 07</span>
+          <span>Seremban / Melaka, MY</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING HCI NOTES BUTTON ==================== -->
+  <button id="hciNotesBtn" type="button" aria-label="Open HCI Design Notes"
+    class="no-print fixed bottom-5 right-5 z-30 flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-violet-500 text-white text-xs font-bold shadow-xl hover:scale-105 active:scale-95 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    <span>HCI Notes</span>
+  </button>
+
+  <!-- ==================== GLOBAL MODAL CONTAINER ==================== -->
+  <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
+    <div id="modalContent" class="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl surface-card shadow-2xl p-6 sm:p-8 relative page-enter">
+      <!-- Dynamic modal content injected here -->
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX OVERLAY ==================== -->
+  <div id="lightboxBackdrop" class="hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-5xl rounded-2xl surface-card p-4 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <span id="lightboxTitle" class="text-sm font-bold font-mono-code"></span>
+        <button id="lightboxCloseBtn" type="button" class="p-2 rounded-lg border border-custom hover:border-sky-400 text-xs font-semibold">Close (Esc)</button>
+      </div>
+      <div id="lightboxBody" class="w-full flex items-center justify-center overflow-auto rounded-xl p-2 bg-slate-950/30"></div>
+    </div>
+  </div>
+
+  <!-- ==================== COMMAND PALETTE (Ctrl+K) ==================== -->
+  <div id="cmdBackdrop" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-start justify-center pt-[12vh] px-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-xl rounded-2xl surface-card shadow-2xl overflow-hidden page-enter">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-custom">
+        <svg class="w-4 h-4 text-muted-custom shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmdSearchInput" type="text" placeholder="Jump to a page, project, or action..." class="w-full bg-transparent text-sm focus:outline-none placeholder:text-slate-400" />
+        <button id="cmdCloseBtn" type="button" class="font-mono-code text-[11px] px-2 py-0.5 rounded border border-custom text-muted-custom">ESC</button>
+      </div>
+      <div id="cmdResults" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toastContainer" class="no-print fixed bottom-5 left-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /* =====================================================================
+       PROFILE LINKS CONFIG (Edit these directly to hardcode permanently)
+    ===================================================================== */
+    const PROFILE_LINKS = {
+      github: 'https://github.com/UncleLongGarChang',
+      linkedin: 'https://www.linkedin.com/in/%E7%99%BD-%E5%B0%8F-489778457/',
+      cgtrader: 'https://www.cgtrader.com/'
+    };
+
+    const PROFILE_META = {
+      github: {
+        name: 'GitHub',
+        placeholder: 'https://github.com/your-username',
+        icon: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>`
+      },
+      linkedin: {
+        name: 'LinkedIn',
+        placeholder: 'https://www.linkedin.com/in/your-profile',
+        icon: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>`
+      },
+      cgtrader: {
+        name: 'CGTrader',
+        placeholder: 'https://www.cgtrader.com/your-username',
+        icon: `<svg class="w-4 h-4 accent-3d-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>`
+      }
+    };
+
+    function getSavedProfileLinks() {
+      try {
+        const raw = localStorage.getItem('ec_profile_links');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            github: (parsed.github || PROFILE_LINKS.github || '').trim(),
+            linkedin: (parsed.linkedin || PROFILE_LINKS.linkedin || '').trim(),
+            cgtrader: (parsed.cgtrader || PROFILE_LINKS.cgtrader || '').trim(),
+          };
+        }
+      } catch (e) { /* ignore storage errors */ }
+      return { ...PROFILE_LINKS };
+    }
+
+    function saveProfileLink(key, url) {
+      try {
+        const current = getSavedProfileLinks();
+        current[key] = url;
+        localStorage.setItem('ec_profile_links', JSON.stringify(current));
+      } catch (e) { /* ignore storage errors */ }
+    }
+
+    function isValidHttpsUrl(val) {
+      try {
+        const u = new URL(val);
+        return u.protocol === 'https:' || u.protocol === 'http:';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    /* =====================================================================
+       STATE & PERSISTENCE
+    ===================================================================== */
+    const state = {
+      route: 'home',
+      theme: localStorage.getItem('ec_theme') || 'dark',
+      density: localStorage.getItem('ec_density') || 'detailed', // 'detailed' | 'scan'
+      heroWireframe: true,
+      toolkitFilter: 'all',
+      workFilters: {
+        software: 'all',
+        networking: 'all',
+        creative: 'all'
+      },
+      // Interactive mini-demo states
+      stackItems: ['Melaka River Cruise', 'Jonker Street Night Market'],
+      chmodBits: {
+        uR: true, uW: true, uX: true,
+        gR: true, gW: true, gX: true,
+        oR: false, oW: false, oX: false,
+        sgid: true, sticky: false
+      },
+      phoneme: 'A',
+      storyboardIdx: 0,
+      muziumNode: 'home',
+      heroAnimId: null,
+      robloxAnimId: null,
+      robloxCleanup: null,
+    };
+
+    const PAGE_META = {
+      'home':       { num: '01', title: 'Home', crumb: ['Home'] },
+      'about':      { num: '02', title: 'About & Qualities', crumb: ['Home', 'About'] },
+      'academic':   { num: '03', title: 'Academic & Toolkit', crumb: ['Home', 'Academic'] },
+      'software':   { num: '04', title: 'Software & Systems', crumb: ['Home', 'Work', 'Software & Systems'] },
+      'networking': { num: '05', title: 'Networking & Linux', crumb: ['Home', 'Work', 'Networking & Linux'] },
+      'creative':   { num: '06', title: 'Creative, 3D & Interactive', crumb: ['Home', 'Work', 'Creative, 3D & Interactive'] },
+      'contact':    { num: '07', title: 'Contact & Connect', crumb: ['Home', 'Contact'] },
+    };
+
+    /* =====================================================================
+       STRUCTURED PORTFOLIO DATA (100% Authentic, Zero Lorem Ipsum)
+    ===================================================================== */
+    const TOOLKIT = [
+      { name: 'C++', cat: 'prog', level: 'Core', usage: 'Workshop 1 Gym System & Melaka Tourism Data Structures (Stacks).' },
+      { name: 'Java', cat: 'prog', level: 'Core', usage: 'BITP 3113 OOP modeling & class hierarchy implementation.' },
+      { name: 'MySQL', cat: 'prog', level: 'Core', usage: 'Relational schema design & SQL integration for Gym Membership System.' },
+      { name: 'Roblox Luau', cat: 'prog', level: 'Applied', usage: 'Custom 2D side-scrolling character controller scripting.' },
+      { name: 'Visual Studio', cat: 'prog', level: 'Daily', usage: 'Primary IDE for C++ console apps and debugging.' },
+      { name: 'Eclipse IDE', cat: 'prog', level: 'Daily', usage: 'Java OOP labs and project compilation.' },
+      { name: 'Fedora 44 Linux', cat: 'sys', level: 'Core', usage: 'DHCP server lab, chmod/SGID permissions, users & job control.' },
+      { name: 'PowerShell', cat: 'sys', level: 'Applied', usage: 'Windows scripting, file automation, and system diagnostics.' },
+      { name: 'DHCP & IP Subnetting', cat: 'sys', level: 'Core', usage: 'BITS 1313 cyber café topology & Fedora 44 DHCP lease lab.' },
+      { name: 'Ollama (Local LLMs)', cat: 'sys', level: 'Explored', usage: 'Running local open-weight models for rapid prototyping.' },
+      { name: 'Blender', cat: 'design', level: 'Core', usage: '3D character modeling, rigging, shape keys & Malay lip-sync.' },
+      { name: 'Figma', cat: 'design', level: 'Core', usage: 'Wireframing, high-fidelity UI mock-ups & HCI prototypes.' },
+      { name: 'Visual Paradigm', cat: 'design', level: 'Core', usage: 'UML class diagrams for MasakGramPrompt (BITP 3113).' },
+      { name: 'draw.io / Mermaid', cat: 'design', level: 'Daily', usage: 'Network topologies, ERDs, and flow diagrams.' },
+      { name: 'Canva', cat: 'design', level: 'Applied', usage: 'Presentation decks, storyboards & visual media assets.' },
+      { name: 'Wix', cat: 'design', level: 'Applied', usage: 'Rapid project website publishing for BITS 1313.' },
+      { name: 'HTML / CSS / JS', cat: 'design', level: 'Core', usage: 'Custom interactive portfolio & responsive web UI.' },
+      { name: 'CGTrader', cat: 'design', level: 'Explored', usage: '3D asset showcase & marketplace familiarity.' },
+    ];
+
+    const PROJECTS = {
+      software: [
+        {
+          id: 'gym-system',
+          title: 'Gym Membership Management System',
+          course: 'BITU 2913 · Workshop 1',
+          role: 'Developer & Database Designer',
+          collaborators: 'Individual Workshop Project',
+          tags: ['C++', 'MySQL'],
+          summary: 'End-to-end C++ console application integrated with MySQL to manage member registration, plans, renewals, and business rules.',
+          scanBullets: ['Built C++ + MySQL CRUD workflow enforcing membership rules.', 'Validated schemas from initial proposal through final SQL testing.'],
+          problem: 'Manual tracking of gym memberships leads to expired access records, inconsistent renewal dates, and duplicate registrations.',
+          solution: 'Translated business rules into a normalized MySQL schema and implemented a structured C++ application with menu-driven CRUD operations and input validation.',
+          outcome: 'Delivered a verified, runnable database-backed system meeting all Workshop 1 assessment milestones.',
+          diagramType: 'gym-svg'
+        },
+        {
+          id: 'melaka-stacks',
+          title: 'Melaka Tourism C++ Stack Implementations',
+          course: 'Data Structures & Algorithms',
+          role: 'Software Developer',
+          collaborators: 'Group Project (with Oscar)',
+          tags: ['C++'],
+          summary: 'Dual LIFO stack implementations powering recently viewed Melaka attractions (array-based) and itinerary undo workflows (linked-list-based).',
+          scanBullets: ['Array-based RecentViewedStack + Linked-list ItineraryUndoStack.', 'Interactive Push/Pop visualizer included in case-study modal.'],
+          problem: 'Tourism planners need predictable backtracking for both browsing history and multi-step itinerary edits without wasting memory.',
+          solution: 'Implemented a fixed-capacity array stack (RecentViewedStack) for fast bounded history and a dynamic linked-list stack (ItineraryUndoStack) for flexible undo actions.',
+          outcome: 'Demonstrated strong mastery of LIFO memory trade-offs, pointer safety, and modular C++ header separation.',
+          diagramType: 'stack-demo'
+        },
+        {
+          id: 'masakgram-oop',
+          title: 'MasakGramPrompt OOP & UML Modeling',
+          course: 'BITP 3113 · Object-Oriented Programming',
+          role: 'UML & OOP Modeler',
+          collaborators: 'Group Project (with Irfan, Kamal, Arif & Muja)',
+          tags: ['Java / UML'],
+          summary: 'Object-oriented system architecture and UML class diagram modeling users, recipes, prompts, and interactions in Visual Paradigm / draw.io.',
+          scanBullets: ['Designed UML class hierarchy, visibility, and associations.', 'Prepared clean Java-ready OOP blueprints with a 5-person team.'],
+          problem: 'Scaling a recipe-sharing platform without clear OOP boundaries causes tight coupling between content, prompts, and user accounts.',
+          solution: 'Collaborated in Visual Paradigm and draw.io to define cohesive classes, inheritance/associations, encapsulated attributes, and method signatures aligned with Java conventions.',
+          outcome: 'Produced a crystal-clear architectural specification ready for direct Java implementation.',
+          diagramType: 'uml-svg'
+        },
+        {
+          id: 'smart-library-db',
+          title: 'Smart Library Database Design',
+          course: 'Database Design Lab',
+          role: 'Database Architect',
+          collaborators: 'Academic Lab Submission',
+          tags: ['Database', 'MySQL'],
+          summary: 'Full three-tier database design—conceptual, logical, and physical schemas—covering entities, cardinalities, and normalized relational tables.',
+          scanBullets: ['Conceptual → Logical → Physical schema progression.', 'Normalized tables eliminating redundancy and update anomalies.'],
+          problem: 'Unnormalized library records create duplicate borrower data, tracking errors for overdue items, and slow catalog queries.',
+          solution: 'Mapped business requirements into an Entity-Relationship Diagram (ERD), resolved many-to-many borrowing relations, and authored the physical SQL table definitions.',
+          outcome: 'Complete, consistent relational database blueprint verified against 3NF integrity rules.',
+          diagramType: 'erd-svg'
+        },
+      ],
+      networking: [
+        {
+          id: 'fedora-dhcp',
+          title: 'Fedora 44 DHCP Server Configuration & Lab',
+          course: 'Operating Systems & Networking Lab',
+          role: 'Linux Systems Engineer',
+          collaborators: 'Group Lab (with Lavanya)',
+          tags: ['Fedora 44', 'Networking'],
+          summary: 'Configured, tested, and documented a Linux DHCP server on Fedora 44 with subnet scopes, lease verification, and troubleshooting logs.',
+          scanBullets: ['Deployed dhcpd scope and verified client IP lease assignments.', 'Documented step-by-step Fedora 44 CLI configuration.'],
+          problem: 'Manual static IP assignment across lab machines is error-prone and difficult to scale.',
+          solution: 'Installed and configured the DHCP service on Fedora 44, defined subnet pools, gateway/DNS options, firewall rules, and verified lease handshakes from client hosts.',
+          outcome: 'Successful automated IP distribution backed by clean verification screenshots and lab documentation.',
+          diagramType: 'dhcp-cli'
+        },
+        {
+          id: 'cyber-cafe-net',
+          title: "Cyber Café Network Design (15' × 25')",
+          course: 'BITS 1313 · Data Communication & Networking',
+          role: 'Network Designer & Presenter',
+          collaborators: 'Group Project (with Goh Peng Aik, Oscar & Patrick)',
+          tags: ['Networking'],
+          summary: "Full floorplan topology for a 15' × 25' cyber café, including IP subnetting scheme, hardware budget breakdown, project website, and video presentation.",
+          scanBullets: ["Scaled 15' × 25' floorplan with ISP, switch, PC & POS zones.", 'Includes hoverable interactive topology map inside modal.'],
+          problem: 'A compact commercial cyber café requires reliable high-throughput LAN cabling, clean physical layout, and cost-effective hardware within tight space.',
+          solution: 'Planned workstation clusters, counter/POS isolation, central core switch placement, structured IP addressing, and an itemized hardware budget published on a dedicated project site.',
+          outcome: 'Delivered a cohesive engineering proposal, interactive presentation website, and recorded walkthrough.',
+          diagramType: 'floorplan-svg'
+        },
+        {
+          id: 'linux-admin-labs',
+          title: 'Linux OS Administration & Security Labs',
+          course: 'Fedora 44 CLI Practical Series',
+          role: 'System Administrator (Lab)',
+          collaborators: 'Individual Practical Labs',
+          tags: ['Fedora 44', 'Security & Permissions'],
+          summary: 'Hands-on mastery of multi-user directories (chmod 770, SGID g+s, sticky bit o+t), user lifecycle, process/job control, and disk/memory diagnostics.',
+          scanBullets: ['Configured SGID & sticky bit shared team directories.', 'Includes live Octal ↔ Symbolic chmod Calculator in modal.'],
+          problem: 'Shared Linux environments risk accidental file deletion or unauthorized privilege escalation without proper POSIX permission bits.',
+          solution: 'Applied least-privilege chmod policies (770, g+s, o+t), managed accounts (useradd, chage, usermod, userdel), controlled jobs (fg, bg, Ctrl+Z, PIDs), and audited system storage.',
+          outcome: 'Confident, repeatable Fedora CLI workflow suited for real-world server administration.',
+          diagramType: 'chmod-calc'
+        },
+      ],
+      creative: [
+        {
+          id: 'blender-lipsync',
+          title: '3D Character Modeling & Malay Lip-Sync Animation',
+          course: '3D Character Modeling & Animation',
+          role: '3D Artist & Animator',
+          collaborators: 'Individual Creative Project',
+          tags: ['Blender 3D'],
+          summary: 'Modeled, rigged, and animated a 3D character with facial shape keys for vowel phonemes and expressions, lip-synced to Malay dialogue.',
+          scanBullets: ['Facial shape keys + skeletal rigging in Blender.', 'Includes Wireframe vs Shaded slider & live Malay vowel morpher.'],
+          problem: 'Achieving believable Malay speech synchronization requires clear mouth silhouette transitions aligned tightly with audio phonemes.',
+          solution: 'Sculpted clean topology for facial deformation, built reusable shape keys for A/E/I/O/U/Rest phonemes, and layered subtle body keyframes for natural delivery.',
+          outcome: 'Produced a cohesive, expressive animated character sequence serving as a signature 3D portfolio piece.',
+          diagramType: 'blender-demo'
+        },
+        {
+          id: 'muzium-ns-web',
+          title: 'Lembaga Muzium Negeri Sembilan Web Prototype',
+          course: 'Task A3 · Prototype Development',
+          role: 'UI/UX Prototyper',
+          collaborators: 'Academic Prototype Project',
+          tags: ['Web Prototype'],
+          summary: 'Cultural and heritage website prototype featuring screen mock-ups, content navigation map, and interactive portal icons linking a historical storyline.',
+          scanBullets: ['Structured heritage navigation map & interactive portal cards.', 'Clickable mini flow preview included in modal.'],
+          problem: 'Cultural museum websites often overwhelm visitors with dense text instead of guiding them along an engaging narrative path.',
+          solution: 'Mapped a clean hub-and-spoke information architecture with thematic portal icons connecting exhibitions, Minangkabau heritage stories, and visitor details.',
+          outcome: 'High-clarity interactive prototype demonstrating HCI information organisation principles.',
+          diagramType: 'muzium-demo'
+        },
+        {
+          id: 'roblox-2d-controller',
+          title: 'Dungeon Slasher-Inspired 2D Side-Scroller Controller',
+          course: 'Personal Game Dev Lab',
+          role: 'Gameplay Scripter',
+          collaborators: 'Solo Prototype',
+          tags: ['Game Dev'],
+          summary: 'Custom 2D side-scrolling character controller in Roblox Studio (Luau) supporting walk, crouch, directional roll, jump, and platform drop-down.',
+          scanBullets: ['Responsive Luau input states: A/D, S, S+A/D, Space, S+Space.', 'Playable mini platform canvas demo inside modal!'],
+          problem: 'Default 3D Roblox movement feels floaty and lacks crisp 2D action-platformer mechanics like directional dodge rolls and drop-through platforms.',
+          solution: 'Constrained camera/movement axes and coded a state-driven Luau controller handling crouch hitboxes, directional roll momentum, jump arcs, and one-way platform drop-down.',
+          outcome: 'Tight, responsive prototype controller ready for combat and level expansion.',
+          diagramType: 'roblox-demo'
+        },
+        {
+          id: 'badminton-storyboard',
+          title: 'UTeM Badminton Players Storyboard & Video Concept',
+          course: 'Multimedia Production',
+          role: 'Storyboard Artist & Concept Lead',
+          collaborators: 'Creative Media Project',
+          tags: ['Video / Media'],
+          summary: 'Pre-production storyboard, shot framing, and narrative flow depicting UTeM student badminton athletes training and competing.',
+          scanBullets: ['Planned shot types, camera angles & pacing beats.', 'Includes interactive 4-frame storyboard carousel in modal.'],
+          problem: 'Shooting sports sequences without visual pre-planning wastes court time and leads to inconsistent camera angles.',
+          solution: 'Drafted a frame-by-frame storyboard pairing wide establishing shots, low-angle action cuts, close-ups, and rhythmic transition notes.',
+          outcome: 'Clear production blueprint enabling efficient filming and cohesive storytelling.',
+          diagramType: 'storyboard-demo'
+        },
+      ]
+    };
+
+    const STORYBOARD_FRAMES = [
+      { frame: '01', shot: 'Wide Establishing Shot', angle: 'High Angle', action: 'Empty UTeM badminton court under morning lights; gentle pan down as players enter with gear bags.' },
+      { frame: '02', shot: 'Medium Action Shot', angle: 'Eye Level', action: 'Warm-up rally rhythm builds; sharp cuts timed to shuttlecock impacts and squeaking court shoes.' },
+      { frame: '03', shot: 'Close-Up Focus', angle: 'Low Angle', action: 'Player eyes lock on the incoming shuttle during match point; slow-motion racket draw back.' },
+      { frame: '04', shot: 'Dynamic Finale & Fade', angle: 'Dutch / Tracking', action: 'Winning smash followed by supportive team high-five; clean fade to UTeM Athletics title card.' },
+    ];
+
+    /* =====================================================================
+       UTILITIES: THEME, DENSITY, TOAST, CLIPBOARD
+    ===================================================================== */
+    function applyTheme(t) {
+      state.theme = t;
+      localStorage.setItem('ec_theme', t);
+      if (t === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      showToast(`Switched to ${state.theme === 'dark' ? 'Dark' : 'Light'} Mode`);
+    }
+
+    function updateDensityUI() {
+      const dLabel = document.getElementById('densityDetailedLabel');
+      const sLabel = document.getElementById('densityScanLabel');
+      const mLabel = document.getElementById('mobileDensityLabel');
+      if (state.density === 'detailed') {
+        dLabel.className = 'px-2 py-1 rounded-md bg-sky-500/20 accent-text transition-colors';
+        sLabel.className = 'px-2 py-1 rounded-md text-muted-custom transition-colors';
+        if (mLabel) mLabel.textContent = 'Detailed';
+      } else {
+        sLabel.className = 'px-2 py-1 rounded-md bg-sky-500/20 accent-text transition-colors';
+        dLabel.className = 'px-2 py-1 rounded-md text-muted-custom transition-colors';
+        if (mLabel) mLabel.textContent = 'Quick Scan';
+      }
+    }
+
+    function toggleDensity() {
+      state.density = state.density === 'detailed' ? 'scan' : 'detailed';
+      localStorage.setItem('ec_density', state.density);
+      updateDensityUI();
+      if (['software', 'networking', 'creative'].includes(state.route)) {
+        renderRoute();
+      }
+      showToast(`View Mode: ${state.density === 'detailed' ? 'Detailed Breakdown' : 'Quick Recruiter Scan'}`);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = type === 'success'
+        ? 'border-emerald-500/40 bg-emerald-950/90 text-emerald-100'
+        : type === 'error'
+          ? 'border-rose-500/40 bg-rose-950/90 text-rose-100'
+          : 'border-sky-500/40 bg-slate-900/95 text-slate-100';
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-xl border ${colors} text-xs font-medium shadow-2xl backdrop-blur-md transition-all duration-300`;
+      toast.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${type === 'success' ? 'bg-emerald-400' : type === 'error' ? 'bg-rose-400' : 'bg-sky-400'}"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Copied to clipboard', 'success');
+      } catch (e) {
+        showToast('Could not copy automatically', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* =====================================================================
+       HASH ROUTER (7 DISTINCT PAGES)
+    ===================================================================== */
+    function parseHashRoute() {
+      const raw = (window.location.hash || '#/home').replace(/^#\/?/, '').trim();
+      if (raw === '' || raw === 'home') return 'home';
+      if (raw === 'about') return 'about';
+      if (raw === 'academic') return 'academic';
+      if (raw === 'work/software' || raw === 'software') return 'software';
+      if (raw === 'work/networking' || raw === 'networking') return 'networking';
+      if (raw === 'work/creative' || raw === 'creative') return 'creative';
+      if (raw === 'contact') return 'contact';
+      return 'home';
+    }
+
+    function updateNavActiveState(route) {
+      document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(el => {
+        const target = el.getAttribute('data-nav');
+        if (!target) return;
+        const isActive = target === route;
+        el.classList.toggle('accent-bg-soft', isActive);
+        el.classList.toggle('font-semibold', isActive);
+      });
+      const workBtn = document.getElementById('workDropdownBtn');
+      const isWork = ['software', 'networking', 'creative'].includes(route);
+      workBtn.classList.toggle('accent-bg-soft', isWork);
+
+      // Update footer page counter
+      const meta = PAGE_META[route];
+      document.getElementById('footerPageCounter').textContent = `Page ${meta.num} / 07`;
+
+      // Update Breadcrumb Strip
+      const strip = document.getElementById('breadcrumbStrip');
+      const trail = document.getElementById('breadcrumbTrail');
+      const badge = document.getElementById('breadcrumbPageBadge');
+      if (route === 'home') {
+        strip.classList.add('hidden');
+      } else {
+        strip.classList.remove('hidden');
+        trail.innerHTML = meta.crumb.map((c, idx) => {
+          const isLast = idx === meta.crumb.length - 1;
+          return `${idx > 0 ? '<span class="opacity-40">/</span>' : ''}<span class="${isLast ? 'accent-text font-semibold' : ''}">${c}</span>`;
+        }).join('');
+        badge.textContent = `PAGE ${meta.num} OF 07`;
+      }
+    }
+
+    function cleanupAnimations() {
+      if (state.heroAnimId) {
+        cancelAnimationFrame(state.heroAnimId);
+        state.heroAnimId = null;
+      }
+      if (state.robloxAnimId) {
+        cancelAnimationFrame(state.robloxAnimId);
+        state.robloxAnimId = null;
+      }
+    }
+
+    function renderRoute() {
+      cleanupAnimations();
+      const route = parseHashRoute();
+      state.route = route;
+      updateNavActiveState(route);
+
+      // Close mobile menu & work dropdown
+      document.getElementById('mobileDrawer').classList.add('hidden');
+      document.getElementById('workDropdownMenu').classList.add('hidden');
+      document.getElementById('workDropdownChevron').style.transform = 'rotate(0deg)';
+
+      const root = document.getElementById('appRoot');
+      if (route === 'home') root.innerHTML = renderHomePage();
+      else if (route === 'about') root.innerHTML = renderAboutPage();
+      else if (route === 'academic') root.innerHTML = renderAcademicPage();
+      else if (route === 'software') root.innerHTML = renderWorkPage('software', 'Software & Systems', 'C++, MySQL, Java OOP/UML, and relational database engineering projects from UTeM.', ['All', 'C++', 'MySQL', 'Java / UML', 'Database']);
+      else if (route === 'networking') root.innerHTML = renderWorkPage('networking', 'Networking & Linux', 'Fedora 44 server administration, DHCP labs, POSIX permissions, and commercial LAN topology.', ['All', 'Fedora 44', 'Networking', 'Security & Permissions']);
+      else if (route === 'creative') root.innerHTML = renderWorkPage('creative', 'Creative, 3D & Interactive Lab', 'Blender 3D character animation, heritage UI prototypes, Roblox Luau game dev, and video storyboards.', ['All', 'Blender 3D', 'Web Prototype', 'Game Dev', 'Video / Media']);
+      else if (route === 'contact') root.innerHTML = renderContactPage();
+
+      // Post-render bindings
+      if (route === 'home') initHeroCanvas();
+      if (route === 'contact') bindContactForm();
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    /* =====================================================================
+       PAGE 1: HOME / HERO
+    ===================================================================== */
+    function renderHomePage() {
+      return `
+      <div class="page-enter">
+        <!-- Hero Section -->
+        <section class="hero-grid border-b border-custom">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+              <!-- Left Column: Positioning -->
+              <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 text-xs font-semibold">
+                  <span class="relative w-2 h-2 rounded-full bg-emerald-500 pulse-ring"></span>
+                  <span>Open for Internships &amp; Freelance Collaborations</span>
+                </div>
+
+                <div>
+                  <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
+                    Edmond Chen <br class="hidden sm:inline" />
+                    <span class="bg-gradient-to-r from-sky-400 to-violet-400 bg-clip-text text-transparent">Qian Liang</span>
+                  </h1>
+                  <p class="mt-4 text-lg sm:text-xl text-muted-custom max-w-2xl leading-relaxed">
+                    BITM Student at UTeM — Building <span class="font-semibold text-current">Software Systems</span>, <span class="font-semibold text-current">Linux Infrastructure</span> &amp; <span class="font-semibold accent-3d-text">3D Interactive Media</span>.
+                  </p>
+                </div>
+
+                <!-- CTAs -->
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <a href="#/work/software" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm shadow-lg shadow-sky-500/20 transition-all">
+                    <span>Explore Work</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </a>
+                  <button type="button" onclick="openCvModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl surface-card surface-card-hover font-semibold text-sm">
+                    <svg class="w-4 h-4 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <span>Preview CV</span>
+                  </button>
+                  <a href="#/contact" class="px-3 py-2 text-sm font-semibold accent-text hover:underline underline-offset-4">
+                    Get in Touch
+                  </a>
+                </div>
+              </div>
+
+              <!-- Right Column: Interactive 3D Canvas Sculpture -->
+              <div class="lg:col-span-5 flex flex-col items-center">
+                <div class="w-full max-w-md rounded-2xl surface-card p-3 shadow-2xl relative overflow-hidden">
+                  <div class="flex items-center justify-between px-2 pb-2 text-[11px] font-mono-code text-muted-custom">
+                    <span class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-violet-400"></span>
+                      <span>viewport.3d / interactive</span>
+                    </span>
+                    <span id="heroMeshStatus" class="accent-3d-text">WIREFRAME</span>
+                  </div>
+                  <div class="relative w-full h-72 sm:h-80 rounded-xl overflow-hidden bg-slate-950/60 border border-custom">
+                    <canvas id="hero3dCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+                    <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between pointer-events-none">
+                      <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-slate-900/80 text-slate-300 border border-slate-700/60">Move pointer to orbit</span>
+                      <span class="text-[10px] font-mono-code text-slate-400">Icosahedron Rig</span>
+                    </div>
+                  </div>
+                  <!-- Wireframe / Shaded Toggle -->
+                  <div class="mt-3 flex items-center justify-center gap-1.5 p-1 rounded-xl border border-custom bg-slate-500/5">
+                    <button id="btnHeroWireframe" type="button" onclick="setHeroMode(true)"
+                      class="flex-1 py-1.5 rounded-lg text-xs font-semibold font-mono-code transition-all ${state.heroWireframe ? 'bg-violet-500/20 accent-3d-text border border-violet-500/40' : 'text-muted-custom'}">
+                      Wireframe
+                    </button>
+                    <button id="btnHeroShaded" type="button" onclick="setHeroMode(false)"
+                      class="flex-1 py-1.5 rounded-lg text-xs font-semibold font-mono-code transition-all ${!state.heroWireframe ? 'bg-sky-500/20 accent-text border border-sky-500/40' : 'text-muted-custom'}">
+                      Shaded
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Stat Strip (4 Cards) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+              <div class="surface-card rounded-2xl p-5">
+                <div class="font-mono-code text-2xl sm:text-3xl font-bold accent-text">7 Pages</div>
+                <div class="text-xs text-muted-custom mt-1">Structured Portfolio Architecture</div>
+              </div>
+              <div class="surface-card rounded-2xl p-5">
+                <div class="font-mono-code text-2xl sm:text-3xl font-bold accent-text">11+ Projects</div>
+                <div class="text-xs text-muted-custom mt-1">Academic, Lab &amp; Creative Builds</div>
+              </div>
+              <div class="surface-card rounded-2xl p-5">
+                <div class="font-mono-code text-2xl sm:text-3xl font-bold">BITM S1G1</div>
+                <div class="text-xs text-muted-custom mt-1">FTMK, UTeM Melaka</div>
+              </div>
+              <div class="surface-card rounded-2xl p-5">
+                <div class="font-mono-code text-2xl sm:text-3xl font-bold accent-3d-text">3 Domains</div>
+                <div class="text-xs text-muted-custom mt-1">Software · Systems · 3D</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Featured Highlights Row -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="font-mono-code text-xs uppercase tracking-wider accent-text">Featured Highlights</span>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Selected Work Across 3 Domains</h2>
+            </div>
+            <a href="#/work/software" class="text-sm font-semibold accent-text hover:underline inline-flex items-center gap-1">
+              View All Work
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            ${renderTeaserCard('software', 'gym-system', 'Software & Systems', 'C++ · MySQL', 'Gym Membership Management System', 'Console app enforcing business rules with normalized MySQL database integration.', 'accent-bg-soft')}
+            ${renderTeaserCard('networking', 'cyber-cafe-net', 'Networking & Linux', 'BITS 1313 · Topology', "Cyber Café Network Design (15' × 25')", 'Scaled floorplan topology, IP subnetting scheme, hardware budget & presentation site.', 'accent-bg-soft')}
+            ${renderTeaserCard('creative', 'blender-lipsync', 'Creative, 3D & Interactive', 'Blender 3D', '3D Character & Malay Lip-Sync', 'Modeled, rigged & animated character using facial shape keys for Malay vowel dialogue.', 'accent-3d-bg-soft')}
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function renderTeaserCard(domain, id, domainLabel, badge, title, desc, badgeClass) {
+      return `
+      <div class="surface-card surface-card-hover rounded-2xl p-6 flex flex-col justify-between cursor-pointer" onclick="openProjectModal('${domain}', '${id}')">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="text-[11px] font-mono-code font-semibold px-2.5 py-1 rounded-md ${badgeClass}">${badge}</span>
+            <span class="text-[11px] text-muted-custom">${domainLabel}</span>
+          </div>
+          <h3 class="text-lg font-bold leading-snug">${title}</h3>
+          <p class="text-sm text-muted-custom mt-2 leading-relaxed">${desc}</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-custom flex items-center justify-between text-xs font-semibold accent-text">
+          <span>Inspect Case Study</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+      </div>`;
+    }
+
+    /* =====================================================================
+       SIGNATURE INTERACTIVE 3D CANVAS SCULPTURE (HERO)
+    ===================================================================== */
+    window.setHeroMode = function (isWire) {
+      state.heroWireframe = isWire;
+      const wBtn = document.getElementById('btnHeroWireframe');
+      const sBtn = document.getElementById('btnHeroShaded');
+      const status = document.getElementById('heroMeshStatus');
+      if (wBtn && sBtn) {
+        wBtn.className = `flex-1 py-1.5 rounded-lg text-xs font-semibold font-mono-code transition-all ${isWire ? 'bg-violet-500/20 accent-3d-text border border-violet-500/40' : 'text-muted-custom'}`;
+        sBtn.className = `flex-1 py-1.5 rounded-lg text-xs font-semibold font-mono-code transition-all ${!isWire ? 'bg-sky-500/20 accent-text border border-sky-500/40' : 'text-muted-custom'}`;
+      }
+      if (status) status.textContent = isWire ? 'WIREFRAME' : 'SHADED';
+    };
+
+    function initHeroCanvas() {
+      const canvas = document.getElementById('hero3dCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width * window.devicePixelRatio;
+        canvas.height = rect.height * window.devicePixelRatio;
+        ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      // Build Icosahedron vertices & faces
+      const t = (1 + Math.sqrt(5)) / 2;
+      const rawVerts = [
+        [-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0],
+        [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
+        [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1],
+      ].map(([x, y, z]) => {
+        const len = Math.hypot(x, y, z);
+        return [x / len, y / len, z / len];
+      });
+
+      const faces = [
+        [0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],
+        [1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],
+        [3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],
+        [4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]
+      ];
+
+      let rotX = 0.4, rotY = 0.3;
+      let targetX = 0, targetY = 0;
+
+      canvas.addEventListener('mousemove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        targetY = ((e.clientX - r.left) / r.width - 0.5) * 2.2;
+        targetX = ((e.clientY - r.top) / r.height - 0.5) * 2.2;
+      });
+      canvas.addEventListener('mouseleave', () => {
+        targetX = 0; targetY = 0;
+      });
+
+      function draw() {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        // Ambient glow behind sculpture
+        const grad = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, Math.min(w, h) * 0.5);
+        grad.addColorStop(0, state.heroWireframe ? 'rgba(167,139,250,0.22)' : 'rgba(56,189,248,0.22)');
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        rotY += 0.008 + (targetY - rotY * 0.1) * 0.01;
+        rotX += 0.004 + (targetX - rotX * 0.1) * 0.01;
+
+        const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+        const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+        const scale = Math.min(w, h) * 0.34;
+
+        const projected = rawVerts.map(([x, y, z]) => {
+          const x1 = x * cosY - z * sinY;
+          const z1 = x * sinY + z * cosY;
+          const y2 = y * cosX - z1 * sinX;
+          const z2 = y * sinX + z1 * cosX;
+          const p = 3.2 / (3.2 - z2);
+          return { x: w / 2 + x1 * scale * p, y: h / 2 + y2 * scale * p, z: z2 };
+        });
+
+        // Sort faces back to front
+        const sortedFaces = faces.map(f => {
+          const a = projected[f[0]], b = projected[f[1]], c = projected[f[2]];
+          const avgZ = (a.z + b.z + c.z) / 3;
+          return { f, a, b, c, avgZ };
+        }).sort((m, n) => m.avgZ - n.avgZ);
+
+        sortedFaces.forEach(({ a, b, c, avgZ }) => {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.lineTo(c.x, c.y);
+          ctx.closePath();
+
+          if (!state.heroWireframe) {
+            const shade = Math.max(0.12, Math.min(0.95, (avgZ + 1) * 0.55));
+            const r = Math.round(30 + shade * 60);
+            const g = Math.round(95 + shade * 105);
+            const bl = Math.round(170 + shade * 82);
+            ctx.fillStyle = `rgba(${r}, ${g}, ${bl}, 0.85)`;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          } else {
+            const alpha = Math.max(0.18, Math.min(0.95, (avgZ + 1.2) * 0.5));
+            ctx.strokeStyle = `rgba(167, 139, 250, ${alpha})`;
+            ctx.lineWidth = 1.25;
+            ctx.stroke();
+          }
+        });
+
+        // Draw subtle vertex nodes in wireframe mode
+        if (state.heroWireframe) {
+          projected.forEach(pt => {
+            const a = Math.max(0.3, Math.min(1, (pt.z + 1.2) * 0.55));
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 2.8, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(56, 189, 248, ${a})`;
+            ctx.fill();
+          });
+        }
+
+        state.heroAnimId = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    /* =====================================================================
+       PAGE 2: ABOUT & PERSONAL QUALITIES
+    ===================================================================== */
+    function renderAboutPage() {
+      return `
+      <div class="page-enter max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+        <!-- Intro Bio Grid -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-4 flex flex-col items-center">
+            <div class="w-60 h-60 rounded-3xl surface-card flex flex-col items-center justify-center relative overflow-hidden shadow-xl">
+              <div class="absolute inset-0 bg-gradient-to-br from-sky-500/15 via-transparent to-violet-500/15"></div>
+              <div class="w-28 h-28 rounded-2xl bg-gradient-to-br from-sky-500 to-violet-500 text-white font-extrabold text-5xl flex items-center justify-center shadow-lg tracking-tighter relative z-10">
+                EC
+              </div>
+              <span class="mt-4 font-mono-code text-xs accent-text relative z-10">BITM · FTMK UTeM</span>
+            </div>
+            <p class="text-[11px] font-mono-code text-muted-custom mt-3 text-center">Portrait slot — ready for headshot swap</p>
+          </div>
+
+          <div class="lg:col-span-8 space-y-4">
+            <span class="font-mono-code text-xs uppercase tracking-wider accent-text">About Me</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Bridging Code, Systems &amp; 3D Visual Craft</h1>
+            <p class="text-base text-muted-custom leading-relaxed">
+              I'm <strong class="text-current">Edmond Chen Qian Liang</strong>, based in Seremban / Melaka, Malaysia, currently pursuing my Bachelor of Information Technology (BITM, S1G1) at the Faculty of Information and Communication Technology (FTMK), <strong class="text-current">Universiti Teknikal Malaysia Melaka (UTeM)</strong>.
+            </p>
+            <p class="text-base text-muted-custom leading-relaxed">
+              I enjoy working across the full stack of computing—from translating business rules into clean C++/MySQL systems and configuring reliable Fedora 44 Linux networks, to rigging expressive 3D characters in Blender and designing human-centered digital interfaces.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="px-3 py-1 rounded-full border border-custom font-mono-code text-xs">Seremban / Melaka, MY</span>
+              <span class="px-3 py-1 rounded-full border border-custom font-mono-code text-xs">UTeM · FTMK</span>
+              <span class="px-3 py-1 rounded-full accent-bg-soft font-mono-code text-xs">Software · Systems · 3D</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Core Personal Qualities (4 Cards) -->
+        <section>
+          <div class="mb-6">
+            <span class="font-mono-code text-xs uppercase tracking-wider accent-text">Core Personal Qualities</span>
+            <h2 class="text-2xl font-bold tracking-tight mt-1">How I Approach Engineering &amp; Teams</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${qualityCard('Analytical Problem Solver', 'Moves smoothly from business rules and ERDs to working C++/MySQL code and Fedora CLI debugging.', `<path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/>`)}
+            ${qualityCard('Collaborative Team Player', 'Proven delivery across multi-person teams on C++ stacks, Java/UML OOP modeling, DHCP labs, and cyber café networking.', `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`)}
+            ${qualityCard('Confident Communicator', 'Delivered a Malay-language debate speech as Menteri Pertahanan advocating innovative education approaches, plus structured technical video presentations.', `<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>`)}
+            ${qualityCard('Disciplined Craftsmanship', 'Balances technical engineering with methodical creative practice and consistent weekly training.', `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>`)}
+          </div>
+        </section>
+
+        <!-- Beyond the Screen -->
+        <section>
+          <div class="mb-6">
+            <span class="font-mono-code text-xs uppercase tracking-wider accent-3d-text">Beyond the Screen</span>
+            <h2 class="text-2xl font-bold tracking-tight mt-1">Focus, Rhythm &amp; Discipline</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="surface-card rounded-2xl p-6">
+              <div class="w-10 h-10 rounded-xl accent-3d-bg-soft flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <h3 class="font-bold text-base">Classical Guitar</h3>
+              <p class="text-sm text-muted-custom mt-2 leading-relaxed">Reading sheet music and refining fingerstyle precision — currently practicing Mauro Giuliani's <em>Andantino in A Major</em>.</p>
+            </div>
+            <div class="surface-card rounded-2xl p-6">
+              <div class="w-10 h-10 rounded-xl accent-bg-soft flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>
+              </div>
+              <h3 class="font-bold text-base">Arm Wrestling &amp; Strength Training</h3>
+              <p class="text-sm text-muted-custom mt-2 leading-relaxed">Disciplined Monday / Wednesday / Friday top-roll and static pronation training paired with Sunday shoulder work.</p>
+            </div>
+            <div class="surface-card rounded-2xl p-6">
+              <div class="w-10 h-10 rounded-xl accent-bg-soft flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </div>
+              <h3 class="font-bold text-base">Strategic Puzzles</h3>
+              <p class="text-sm text-muted-custom mt-2 leading-relaxed">Word-deduction and optimization games that keep analytical pattern recognition sharp between coding sessions.</p>
+            </div>
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function qualityCard(title, desc, svgPath) {
+      return `
+      <div class="surface-card rounded-2xl p-6 flex items-start gap-4">
+        <div class="w-11 h-11 rounded-xl accent-bg-soft flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${svgPath}</svg>
+        </div>
+        <div>
+          <h3 class="font-bold text-base">${title}</h3>
+          <p class="text-sm text-muted-custom mt-1.5 leading-relaxed">${desc}</p>
+        </div>
+      </div>`;
+    }
+
+    /* =====================================================================
+       PAGE 3: ACADEMIC HISTORY & TECHNICAL TOOLKIT
+    ===================================================================== */
+    function renderAcademicPage() {
+      const coursework = [
+        'BITU 2913 Workshop 1', 'BITP 3113 Object-Oriented Programming', 'BITS 1313 Data Communication & Networking',
+        'Human-Computer Interaction (HCI)', 'Linux OS Administration', 'Database Design',
+        'C++ Data Structures & Algorithms', 'System Analysis & Design', 'BLHW 2792 Kursus Integriti dan Rasuah',
+        '3D Character Modeling & Animation'
+      ];
+
+      const filteredTools = state.toolkitFilter === 'all'
+        ? TOOLKIT
+        : TOOLKIT.filter(t => t.cat === state.toolkitFilter);
+
+      return `
+      <div class="page-enter max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+        <div>
+          <span class="font-mono-code text-xs uppercase tracking-wider accent-text">Academic &amp; Skills</span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Academic History &amp; Technical Toolkit</h1>
+        </div>
+
+        <!-- Vertical Academic Timeline -->
+        <section class="relative pl-6 sm:pl-8 border-l-2 border-custom space-y-8">
+          <!-- UTeM -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-sky-500 ring-4 ring-sky-500/20"></span>
+            <div class="surface-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-mono-code text-xs px-2.5 py-0.5 rounded-md accent-bg-soft">Current · BITM (S1G1)</span>
+                <span class="text-xs font-mono-code text-muted-custom">FTMK, Melaka</span>
+              </div>
+              <h2 class="text-xl font-bold">Universiti Teknikal Malaysia Melaka (UTeM)</h2>
+              <p class="text-sm text-muted-custom mt-1">Faculty of Information and Communication Technology (FTMK)</p>
+              <div class="mt-4">
+                <div class="text-xs font-mono-code uppercase tracking-wider text-muted-custom mb-2.5">Relevant Coursework</div>
+                <div class="flex flex-wrap gap-2">
+                  ${coursework.map(c => `<span class="px-2.5 py-1 rounded-lg border border-custom text-xs font-mono-code hover:border-sky-400/60 transition-colors">${c}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STPM -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-violet-500 ring-4 ring-violet-500/20"></span>
+            <div class="surface-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-mono-code text-xs px-2.5 py-0.5 rounded-md accent-3d-bg-soft">Pre-University</span>
+                <span class="text-[11px] font-mono-code px-2 py-0.5 rounded border border-custom text-muted-custom">school &amp; CGPA editable</span>
+              </div>
+              <h2 class="text-xl font-bold">STPM (Pre-University Studies)</h2>
+              <p class="text-sm text-muted-custom mt-1">Completed STPM studies including Mathematics (T) coursework prior to enrolling at UTeM.</p>
+            </div>
+          </div>
+
+          <!-- SMK Methodist ACS(M) -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-slate-500 ring-4 ring-slate-500/20"></span>
+            <div class="surface-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-mono-code text-xs px-2.5 py-0.5 rounded-md border border-custom text-muted-custom">2018 – 2023</span>
+                <span class="text-xs font-mono-code text-muted-custom">SPM</span>
+              </div>
+              <h2 class="text-xl font-bold">SMK Methodist ACS(M)</h2>
+              <p class="text-sm text-muted-custom mt-1">Secondary Education (Sijil Pelajaran Malaysia).</p>
+            </div>
+          </div>
+
+          <!-- SJK(C) San Min -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-slate-500 ring-4 ring-slate-500/20"></span>
+            <div class="surface-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-mono-code text-xs px-2.5 py-0.5 rounded-md border border-custom text-muted-custom">2012 – 2017</span>
+                <span class="text-xs font-mono-code accent-text">UPSR: 4A</span>
+              </div>
+              <h2 class="text-xl font-bold">SJK(C) San Min</h2>
+              <p class="text-sm text-muted-custom mt-1">Primary Education.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive Technical Toolkit Matrix -->
+        <section>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="font-mono-code text-xs uppercase tracking-wider accent-text">Interactive Stack</span>
+              <h2 class="text-2xl font-bold tracking-tight mt-1">Technical Toolkit Matrix</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${[
+                ['all', 'All'],
+                ['prog', 'Programming & DB'],
+                ['sys', 'Systems & Net'],
+                ['design', 'Design, 3D & Web']
+              ].map(([k, lbl]) => `
+                <button type="button" onclick="setToolkitFilter('${k}')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${state.toolkitFilter === k ? 'bg-sky-500 text-slate-950' : 'surface-card hover:border-sky-400/60 text-muted-custom'}">
+                  ${lbl}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${filteredTools.map(t => `
+              <div class="surface-card surface-card-hover rounded-xl p-4 group">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-sm">${t.name}</span>
+                  <span class="font-mono-code text-[10px] px-2 py-0.5 rounded ${t.cat === 'design' ? 'accent-3d-bg-soft' : 'accent-bg-soft'}">${t.level}</span>
+                </div>
+                <p class="text-xs text-muted-custom leading-relaxed">${t.usage}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Core Focus Areas Bars -->
+        <section class="surface-card rounded-2xl p-6 sm:p-8">
+          <h2 class="text-xl font-bold mb-6">Core Focus Areas</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${focusBar('Software & Data Structures', 'C++, Java, MySQL, OOP & Stacks', 86, 'from-sky-500 to-cyan-400')}
+            ${focusBar('Linux & Networking', 'Fedora 44, DHCP, chmod/SGID & Topology', 80, 'from-sky-500 to-blue-400')}
+            ${focusBar('UI/UX & HCI Design', 'Information Architecture, Figma & Prototypes', 84, 'from-violet-500 to-sky-400')}
+            ${focusBar('3D Modeling & Animation', 'Blender Rigging, Shape Keys & Lip-Sync', 78, 'from-violet-500 to-fuchsia-400')}
+          </div>
+        </section>
+      </div>`;
+    }
+
+    function focusBar(title, sub, pct, gradient) {
+      return `
+      <div>
+        <div class="flex items-baseline justify-between mb-1.5">
+          <span class="font-semibold text-sm">${title}</span>
+          <span class="font-mono-code text-xs text-muted-custom">${pct}%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-500/15 overflow-hidden">
+          <div class="h-full rounded-full bg-gradient-to-r ${gradient}" style="width: ${pct}%;"></div>
+        </div>
+        <div class="text-xs text-muted-custom mt-1.5">${sub}</div>
+      </div>`;
+    }
+
+    window.setToolkitFilter = function (f) {
+      state.toolkitFilter = f;
+      renderRoute();
+    };
+
+    /* =====================================================================
+       PAGES 4, 5, 6: WORK DOMAINS (Reusable Renderer + Density Support)
+    ===================================================================== */
+    function renderWorkPage(domain, title, subtitle, filterOptions) {
+      const currentFilter = state.workFilters[domain] || 'all';
+      const list = PROJECTS[domain];
+      const filtered = currentFilter === 'all'
+        ? list
+        : list.filter(p => p.tags.includes(currentFilter));
+      const isScan = state.density === 'scan';
+      const accentBadge = domain === 'creative' ? 'accent-3d-bg-soft' : 'accent-bg-soft';
+
+      return `
+      <div class="page-enter max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div class="max-w-2xl">
+            <span class="font-mono-code text-xs uppercase tracking-wider ${domain === 'creative' ? 'accent-3d-text' : 'accent-text'}">Work Domain · Page ${PAGE_META[domain].num}</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">${title}</h1>
+            <p class="text-sm sm:text-base text-muted-custom mt-2 leading-relaxed">${subtitle}</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-mono-code text-muted-custom">
+            <span>View Mode:</span>
+            <button type="button" onclick="toggleDensity()" class="px-2.5 py-1 rounded-lg border border-custom hover:border-sky-400 accent-text font-semibold">
+              ${isScan ? 'Quick Scan' : 'Detailed'}
+            </button>
+          </div>
+        </div>
+
+        <!-- Tag Filter Pills -->
+        <div class="flex flex-wrap gap-2 mb-8">
+          ${filterOptions.map(opt => {
+            const val = opt === 'All' ? 'all' : opt;
+            const active = currentFilter === val;
+            return `
+              <button type="button" onclick="setWorkFilter('${domain}', '${val}')"
+                class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${active ? (domain === 'creative' ? 'bg-violet-500 text-white' : 'bg-sky-500 text-slate-950') : 'surface-card hover:border-sky-400/60 text-muted-custom'}">
+                ${opt}
+              </button>`;
+          }).join('')}
+        </div>
+
+        <!-- Project Card Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          ${filtered.map(p => `
+            <article class="surface-card surface-card-hover rounded-2xl overflow-hidden flex flex-col cursor-pointer" onclick="openProjectModal('${domain}', '${p.id}')">
+              <!-- Inline SVG Visual Preview Header -->
+              <div class="h-44 w-full border-b border-custom bg-slate-950/35 flex items-center justify-center p-4 overflow-hidden">
+                ${getCardMiniPreview(p.diagramType)}
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="font-mono-code text-[11px] font-semibold px-2.5 py-0.5 rounded-md ${accentBadge}">${p.course}</span>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${p.tags.map(t => `<span class="font-mono-code text-[10px] px-2 py-0.5 rounded border border-custom text-muted-custom">${t}</span>`).join('')}
+                    </div>
+                  </div>
+                  <h2 class="text-xl font-bold leading-snug">${p.title}</h2>
+
+                  ${isScan
+                    ? `<ul class="mt-3 space-y-1.5 text-xs text-muted-custom list-disc list-inside">
+                        ${p.scanBullets.map(b => `<li>${b}</li>`).join('')}
+                       </ul>`
+                    : `<p class="mt-2.5 text-sm text-muted-custom leading-relaxed">${p.summary}</p>
+                       <div class="mt-4 pt-3 border-t border-custom text-xs space-y-1 text-muted-custom">
+                         <div><strong class="text-current">Role:</strong> ${p.role}</div>
+                         <div><strong class="text-current">Team:</strong> ${p.collaborators}</div>
+                       </div>`
+                  }
+                </div>
+                <div class="mt-5 flex items-center justify-between text-xs font-semibold ${domain === 'creative' ? 'accent-3d-text' : 'accent-text'}">
+                  <span>Open Case Study &amp; Interactive Demo</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      </div>`;
+    }
+
+    window.setWorkFilter = function (domain, val) {
+      state.workFilters[domain] = val;
+      renderRoute();
+    };
+
+    /* Clean Inline SVG Mini Previews (Zero External Image Dependencies) */
+    function getCardMiniPreview(type) {
+      if (type === 'gym-svg') {
+        return `<svg viewBox="0 0 360 150" class="w-full h-full max-w-sm">
+          <rect x="8" y="8" width="344" height="134" rx="10" fill="#0F172A" stroke="#334155"/>
+          <rect x="8" y="8" width="344" height="24" rx="10" fill="#1E293B"/>
+          <circle cx="24" cy="20" r="4" fill="#F43F5E"/><circle cx="38" cy="20" r="4" fill="#F59E0B"/><circle cx="52" cy="20" r="4" fill="#10B981"/>
+          <text x="72" y="24" fill="#94A3B8" font-size="10" font-family="JetBrains Mono">gym_system.exe — MySQL Connected</text>
+          <text x="24" y="54" fill="#38BDF8" font-size="10" font-family="JetBrains Mono">SELECT * FROM members WHERE status='ACTIVE';</text>
+          <rect x="24" y="66" width="312" height="18" rx="3" fill="#1E293B"/>
+          <text x="32" y="79" fill="#CBD5E1" font-size="9" font-family="JetBrains Mono">ID   | NAME            | PLAN     | EXPIRY</text>
+          <text x="32" y="99" fill="#94A3B8" font-size="9" font-family="JetBrains Mono">101  | Alex Tan        | Annual   | 2027-03-14</text>
+          <text x="32" y="117" fill="#94A3B8" font-size="9" font-family="JetBrains Mono">102  | Nur Aisyah      | Monthly  | 2027-01-20</text>
+        </svg>`;
+      }
+      if (type === 'stack-demo') {
+        return `<svg viewBox="0 0 360 150" class="w-full h-full max-w-sm">
+          <text x="24" y="28" fill="#38BDF8" font-size="11" font-weight="bold" font-family="JetBrains Mono">LIFO Stack Memory</text>
+          <rect x="30" y="42" width="130" height="28" rx="6" fill="rgba(56,189,248,0.2)" stroke="#38BDF8"/>
+          <text x="95" y="60" text-anchor="middle" fill="#E2E8F0" font-size="10" font-family="JetBrains Mono">TOP → Jonker St.</text>
+          <rect x="30" y="76" width="130" height="28" rx="6" fill="#1E293B" stroke="#475569"/>
+          <text x="95" y="94" text-anchor="middle" fill="#CBD5E1" font-size="10" font-family="JetBrains Mono">River Cruise</text>
+          <rect x="30" y="110" width="130" height="28" rx="6" fill="#1E293B" stroke="#334155"/>
+          <text x="95" y="128" text-anchor="middle" fill="#64748B" font-size="10" font-family="JetBrains Mono">A Famosa</text>
+          <path d="M180 56 L220 56" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="228" y="42" width="104" height="96" rx="8" fill="#0F172A" stroke="#334155"/>
+          <text x="280" y="72" text-anchor="middle" fill="#38BDF8" font-size="10" font-family="JetBrains Mono">push()</text>
+          <text x="280" y="96" text-anchor="middle" fill="#A78BFA" font-size="10" font-family="JetBrains Mono">pop()</text>
+          <text x="280" y="120" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="JetBrains Mono">peek()</text>
+        </svg>`;
+      }
+      if (type === 'uml-svg') {
+        return `<svg viewBox="0 0 360 150" class="w-full h-full max-w-sm">
+          <rect x="20" y="25" width="120" height="100" rx="6" fill="#0F172A" stroke="#38BDF8"/>
+          <line x1="20" y1="50" x2="140" y2="50" stroke="#38BDF8"/>
+          <text x="80" y="42" text-anchor="middle" fill="#38BDF8" font-size="10" font-weight="bold" font-family="JetBrains Mono">User</text>
+          <text x="30" y="68" fill="#CBD5E1" font-size="8.5" font-family="JetBrains Mono">- userId: String</text>
+          <text x="30" y="82" fill="#CBD5E1" font-size="8.5" font-family="JetBrains Mono">- username: String</text>
+          <line x1="20" y1="92" x2="140" y2="92" stroke="#334155"/>
+          <text x="30" y="110" fill="#94A3B8" font-size="8.5" font-family="JetBrains Mono">+ createPrompt()</text>
+          <line x1="140" y1="75" x2="210" y2="75" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="175" y="68" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="JetBrains Mono">1 .. *</text>
+          <rect x="210" y="25" width="130" height="100" rx="6" fill="#0F172A" stroke="#A78BFA"/>
+          <line x1="210" y1="50" x2="340" y2="50" stroke="#A78BFA"/>
+          <text x="275" y="42" text-anchor="middle" fill="#A78BFA" font-size="10" font-weight="bold" font-family="JetBrains Mono">RecipePrompt</text>
+          <text x="220" y="68" fill="#CBD5E1" font-size="8.5" font-family="JetBrains Mono">- promptId: int</text>
+          <text x="220" y="82" fill="#CBD5E1" font-size="8.5" font-family="JetBrains Mono">- ingredients: List</text>
+          <line x1="210" y1="92" x2="340" y2="92" stroke="#334155"/>
+          <text x="220" y="110" fill="#94A3B8" font-size="8.5" font-family="JetBrains Mono">+ generateSteps()</text>
+        </svg>`;
+      }
+      if (type === 'erd-svg') {
+        return `<svg viewBox="0 0 360 150" class="w-full h-full max-w-sm">
+          <rect x="18" y="45" width="90" height="58" rx="6" fill="#0F172A" stroke="#38BDF8"/>
+          <text x="63" y="70" text-anchor="middle" fill="#38BDF8" font-size="10" font-weight="bold" font-family="JetBrains Mono">MEMBER</text>
+          <text x="63" y="86" text-anchor="middle" fill="#94A3B8" font-size="8" font-family="JetBrains Mono">PK member_id</text>
+          <line x1="108" y1="74" x2="145" y2="74" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="145" y="45" width="76" height="58" rx="6" fill="#1E293B" stroke="#10B981"/>
+          <text x="183" y="70" text-anchor="middle" fill="#10B981" font-size="10" font-weight="bold" font-family="JetBrains Mono">LOAN</text>
+          <text x="183" y="86" text-anchor="middle" fill="#94A3B8" font-size="8" font-family="JetBrains Mono">FK keys</text>
+          <line x1="221" y1="74" x2="255" y2="74" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="255" y="45" width="90" height="58" rx="6" fill="#0F172A" stroke="#38BDF8"/>
+          <text x="300" y="70" text-anchor="middle" fill="#38BDF8" font-size="10" font-weight="bold" font-family="JetBrains Mono">BOOK</text>
+          <text x="300" y="86" text-anchor="middle" fill="#94A3B8" font-size="8" font-family="JetBrains Mono">PK isbn</text>
+        </svg>`;
+      }
+      if (type === 'dhcp-cli') {
+        return `<svg viewBox="0 0 360 150" class="w-full h-full max-w-sm">
+          <rect x="12" y="14" width="336" height="122" rx="10" fill="#0F172A" stroke="#334155"/>
+          <text x="26" y="42" fill="#10B981" font-size="10" font-family="JetBrains Mono">[edmond@fedora44 ~]$ sudo systemctl status dhcpd</text>
+          <text x="26" y="66" fill="#CBD5E1" font-size="9.5" font-family="JetBrains Mono">Active: <tspan fill="#10B981">active (running)</tspan></text>
+          <text x="26" y="88" fill="#94A3B8" font-size="9" font-family="JetBrains Mono">subnet 192.168.10.0 netmask 255.255.255.0</text>
+          <text x="26" y="108" fill="#38BDF8" font-size="9" font-family="JetBrains Mono">range 192.168.10.100 192.168.10.200;</text>
+        </svg>`;
+      }
+      if (type === 'floorplan-svg') {
+        return `<svg viewBox="0 0 360 150" class="w-full h-full max-w-sm">
+          <rect x="18" y="16" width="324" height="118" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-dasharray="6 4"/>
+          <text x="180" y="34" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="JetBrains Mono">CYBER CAFÉ FLOORPLAN — 15' × 25'</text>
+          <rect x="34" y="46" width="66" height="72" rx="5" fill="#1E293B" stroke="#10B981"/>
+          <text x="67" y="86" text-anchor="middle" fill="#10B981" font-size="9" font-family="JetBrains Mono">Counter</text>
+          <rect x="118" y="46" width="84" height="32" rx="5" fill="#1E293B" stroke="#38BDF8"/>
+          <text x="160" y="66" text-anchor="middle" fill="#38BDF8" font-size="9" font-family="JetBrains Mono">ISP + Switch</text>
+          <rect x="220" y="46" width="106" height="72" rx="5" fill="#1E293B" stroke="#A78BFA"/>
+          <text x="273" y="86" text-anchor="middle" fill="#A78BFA" font-size="9" font-family="JetBrains Mono">PC Zone A–B</text>
+        </svg>`;
+      }
+      if (type === 'chmod-calc') {
+        return `<svg viewBox="0 0 360 150" class="w-full h-full max-w-sm">
+          <rect x="24" y="24" width="312" height="102" rx="10" fill="#0F172A" stroke="#334155"/>
+          <text x="180" y="60" text-anchor="middle" fill="#38BDF8" font-size="22" font-weight="bold" font-family="JetBrains Mono">chmod 2770</text>
+          <text x="180" y="88" text-anchor="middle" fill="#10B981" font-size="13" font-family="JetBrains Mono">drwxrws---</text>
+          <text x="180" y="110" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="JetBrains Mono">SGID enabled · Group-collaborative dir</text>
+        </svg>`;
+      }
+      if (type === 'blender-demo') {
+        return `<svg viewBox="0 0 360 150" class="w-full h-full max-w-sm">
+          <circle cx="115" cy="75" r="46" fill="none" stroke="#A78BFA" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle cx="100" cy="65" r="4" fill="#A78BFA"/><circle cx="130" cy="65" r="4" fill="#A78BFA"/>
+          <ellipse cx="115" cy="92" rx="12" ry="7" fill="none" stroke="#38BDF8" stroke-width="2"/>
+          <line x1="180" y1="22" x2="180" y2="128" stroke="#475569" stroke-width="1.5"/>
+          <circle cx="245" cy="75" r="46" fill="rgba(167,139,250,0.28)" stroke="#A78BFA" stroke-width="2"/>
+          <circle cx="230" cy="65" r="4" fill="#F8FAFC"/><circle cx="260" cy="65" r="4" fill="#F8FAFC"/>
+          <ellipse cx="245" cy="92" rx="12" ry="7" fill="#38BDF8"/>
+          <text x="115" y="138" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="JetBrains Mono">WIREFRAME</text>
+          <text x="245" y="138" text-anchor="middle" fill="#A78BFA" font-size="9" font-family="JetBrains Mono">SHADED + LIP-SYNC</text>
+        </svg>`;
+      }
+      if (type === 'muzium-demo') {
+        return `<svg viewBox="0 0 360 150" class="w-full h-full max-w-sm">
+          <rect x="28" y="20" width="304" height="110" rx="10" fill="#0F172A" stroke="#A78BFA"/>
+          <text x="180" y="45" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="bold">Lembaga Muzium Negeri Sembilan</text>
+          <rect x="46" y="62" width="76" height="48" rx="6" fill="#1E293B" stroke="#38BDF8"/>
+          <text x="84" y="90" text-anchor="middle" fill="#38BDF8" font-size="9" font-family="JetBrains Mono">Exhibits</text>
+          <rect x="142" y="62" width="76" height="48" rx="6" fill="#1E293B" stroke="#A78BFA"/>
+          <text x="180" y="90" text-anchor="middle" fill="#A78BFA" font-size="9" font-family="JetBrains Mono">Heritage</text>
+          <rect x="238" y="62" width="76" height="48" rx="6" fill="#1E293B" stroke="#10B981"/>
+          <text x="276" y="90" text-anchor="middle" fill="#10B981" font-size="9" font-family="JetBrains Mono">Visit</text>
+        </svg>`;
+      }
+      if (type === 'roblox-demo') {
+        return `<svg viewBox="0 0 360 150" class="w-full h-full max-w-sm">
+          <rect x="16" y="18" width="328" height="114" rx="10" fill="#0F172A" stroke="#334155"/>
+          <rect x="34" y="102" width="292" height="10" rx="4" fill="#334155"/>
+          <rect x="130" y="68" width="100" height="8" rx="4" fill="#A78BFA"/>
+          <rect x="86" y="70" width="20" height="32" rx="4" fill="#38BDF8"/>
+          <circle cx="96" cy="60" r="8" fill="#38BDF8"/>
+          <text x="242" y="42" fill="#94A3B8" font-size="9" font-family="JetBrains Mono">A/D · S · Space · S+Space</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 360 150" class="w-full h-full max-w-sm">
+        <rect x="24" y="24" width="144" height="102" rx="8" fill="#0F172A" stroke="#A78BFA"/>
+        <text x="96" y="78" text-anchor="middle" fill="#A78BFA" font-size="11" font-family="JetBrains Mono">FRAME 01–02</text>
+        <rect x="192" y="24" width="144" height="102" rx="8" fill="#0F172A" stroke="#38BDF8"/>
+        <text x="264" y="78" text-anchor="middle" fill="#38BDF8" font-size="11" font-family="JetBrains Mono">FRAME 03–04</text>
+      </svg>`;
+    }
+
+    /* =====================================================================
+       PAGE 7: CONTACT & CONNECT
+    ===================================================================== */
+    function renderContactPage() {
+      return `
+      <div class="page-enter max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="mb-10">
+          <span class="font-mono-code text-xs uppercase tracking-wider accent-text">Contact &amp; Connect</span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Let's Build Something Meaningful</h1>
+          <p class="text-sm sm:text-base text-muted-custom mt-2 max-w-2xl">Available for internship placements, group collaborations, and selected freelance projects.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left Column: Direct Info Cards -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="surface-card rounded-2xl p-6">
+              <div class="text-xs font-mono-code uppercase tracking-wider text-muted-custom mb-2">Direct Email</div>
+              <div class="flex items-center justify-between gap-3">
+                <a href="mailto:legendaryedmond69@gmail.com" class="font-mono-code text-sm sm:text-base font-semibold accent-text break-all hover:underline">legendaryedmond69@gmail.com</a>
+                <button type="button" onclick="copyTextFallback('legendaryedmond69@gmail.com', 'Email copied to clipboard!')"
+                  class="shrink-0 px-3 py-1.5 rounded-lg border border-custom hover:border-sky-400 text-xs font-semibold transition-colors">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="surface-card rounded-2xl p-6 space-y-3">
+              <div>
+                <div class="text-xs font-mono-code uppercase tracking-wider text-muted-custom">Location</div>
+                <div class="font-semibold text-sm mt-1">Seremban, Negeri Sembilan / Melaka, Malaysia</div>
+              </div>
+              <div class="pt-3 border-t border-custom">
+                <div class="text-xs font-mono-code uppercase tracking-wider text-muted-custom">Availability</div>
+                <div class="inline-flex items-center gap-2 font-semibold text-sm text-emerald-500 dark:text-emerald-400 mt-1">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span>Open for Internship &amp; Collaboration</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface-card rounded-2xl p-6">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="text-xs font-mono-code uppercase tracking-wider text-muted-custom">Developer &amp; 3D Profiles</div>
+                <span id="profilesEditHint" class="${hasAnyConfiguredProfile() ? '' : 'hidden'}">
+                  <button type="button" onclick="openProfileSetupModal('github')" class="text-[11px] font-mono-code accent-text hover:underline">Edit links</button>
+                </span>
+              </div>
+              <div id="profileButtonsRow" class="flex flex-wrap gap-2.5">
+                ${renderProfileButtonsHtml()}
+              </div>
+              <p class="text-[11px] text-muted-custom mt-4 leading-relaxed">
+                Phone number is intentionally kept private on this public portfolio and provided upon request or via direct CV download.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Validated Interactive Form -->
+          <div class="lg:col-span-7">
+            <div class="surface-card rounded-2xl p-6 sm:p-8" id="contactFormWrapper">
+              <form id="contactForm" novalidate class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="cName" class="block text-xs font-semibold mb-1.5">Full Name *</label>
+                    <input id="cName" type="text" placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl border border-custom bg-transparent text-sm focus:outline-none focus:border-sky-400" />
+                    <p id="errName" class="hidden text-[11px] text-rose-400 mt-1" role="alert"></p>
+                  </div>
+                  <div>
+                    <label for="cEmail" class="block text-xs font-semibold mb-1.5">Email Address *</label>
+                    <input id="cEmail" type="email" placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-custom bg-transparent text-sm focus:outline-none focus:border-sky-400" />
+                    <p id="errEmail" class="hidden text-[11px] text-rose-400 mt-1" role="alert"></p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="cType" class="block text-xs font-semibold mb-1.5">Inquiry Type</label>
+                    <select id="cType" class="w-full px-3.5 py-2.5 rounded-xl border border-custom text-sm focus:outline-none focus:border-sky-400" style="background-color: var(--surface);">
+                      <option>Internship Opportunity</option>
+                      <option>Project Collaboration</option>
+                      <option>Freelance Work</option>
+                      <option>General</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="cSubject" class="block text-xs font-semibold mb-1.5">Subject *</label>
+                    <input id="cSubject" type="text" placeholder="Brief topic" class="w-full px-3.5 py-2.5 rounded-xl border border-custom bg-transparent text-sm focus:outline-none focus:border-sky-400" />
+                    <p id="errSubject" class="hidden text-[11px] text-rose-400 mt-1" role="alert"></p>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label for="cMessage" class="block text-xs font-semibold">Message *</label>
+                    <span id="msgCharCount" class="font-mono-code text-[11px] text-muted-custom">0 / 600</span>
+                  </div>
+                  <textarea id="cMessage" rows="5" maxlength="600" placeholder="Tell me about the role, project, or timeline..." class="w-full px-3.5 py-2.5 rounded-xl border border-custom bg-transparent text-sm focus:outline-none focus:border-sky-400 resize-none"></textarea>
+                  <p id="errMessage" class="hidden text-[11px] text-rose-400 mt-1" role="alert"></p>
+                </div>
+
+                <button id="cSubmitBtn" type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition-all flex items-center justify-center gap-2">
+                  <span>Send Message</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function bindContactForm() {
+      const form = document.getElementById('contactForm');
+      if (!form) return;
+      const msg = document.getElementById('cMessage');
+      const count = document.getElementById('msgCharCount');
+      msg.addEventListener('input', () => {
+        count.textContent = `${msg.value.length} / 600`;
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('cName').value.trim();
+        const email = document.getElementById('cEmail').value.trim();
+        const subject = document.getElementById('cSubject').value.trim();
+        const message = msg.value.trim();
+        const type = document.getElementById('cType').value;
+
+        let valid = true;
+        const setErr = (id, text) => {
+          const el = document.getElementById(id);
+          if (text) { el.textContent = text; el.classList.remove('hidden'); valid = false; }
+          else { el.textContent = ''; el.classList.add('hidden'); }
+        };
+
+        setErr('errName', name.length < 2 ? 'Please enter your full name.' : '');
+        setErr('errEmail', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Please enter a valid email address.' : '');
+        setErr('errSubject', subject.length < 3 ? 'Please enter a brief subject.' : '');
+        setErr('errMessage', message.length < 10 ? 'Message should be at least 10 characters.' : '');
+
+        if (!valid) {
+          showToast('Please check the highlighted form fields.', 'error');
+          return;
+        }
+
+        const btn = document.getElementById('cSubmitBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span>Sending...</span>';
+        setTimeout(() => {
+          document.getElementById('contactFormWrapper').innerHTML = `
+            <div class="text-center py-8 space-y-4">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-400 mx-auto flex items-center justify-center">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h3 class="text-2xl font-bold">Message Sent (Prototype Demo)</h3>
+              <p class="text-sm text-muted-custom max-w-md mx-auto">
+                Thank you, <strong class="text-current">${name}</strong>. Your <span class="accent-text font-semibold">${type}</span> inquiry ("${subject}") has been validated and logged in this prototype.
+              </p>
+              <button type="button" onclick="renderRoute()" class="mt-2 px-5 py-2.5 rounded-xl border border-custom hover:border-sky-400 text-xs font-semibold">
+                Send Another Message
+              </button>
+            </div>`;
+          showToast('Message validated & sent successfully!', 'success');
+        }, 700);
+      });
+    }
+
+    /* =====================================================================
+       MODAL SYSTEM: CASE STUDIES, INTERACTIVE WIDGETS, CV, HCI NOTES
+    ===================================================================== */
+    function openModal(html) {
+      document.getElementById('modalContent').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      cleanupRoblox();
+      document.getElementById('modalBackdrop').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function cleanupRoblox() {
+      if (state.robloxAnimId) {
+        cancelAnimationFrame(state.robloxAnimId);
+        state.robloxAnimId = null;
+      }
+      if (state.robloxCleanup) {
+        state.robloxCleanup();
+        state.robloxCleanup = null;
+      }
+    }
+
+    /* =====================================================================
+       FIX 2: INTERACTIVE DEVELOPER & 3D PROFILE LINKS
+    ===================================================================== */
+    function hasAnyConfiguredProfile() {
+      const links = getSavedProfileLinks();
+      return Boolean(links.github || links.linkedin || links.cgtrader);
+    }
+
+    function renderProfileButtonsHtml() {
+      const links = getSavedProfileLinks();
+      return ['github', 'linkedin', 'cgtrader'].map(key => {
+        const meta = PROFILE_META[key];
+        const url = links[key];
+        const configured = Boolean(url && isValidHttpsUrl(url));
+        const hoverBorder = key === 'cgtrader' ? 'hover:border-violet-400' : 'hover:border-sky-400';
+        return `
+          <button type="button" onclick="handleProfileClick('${key}')"
+            title="${configured ? `Open ${meta.name} (${url})` : `Click to set up your ${meta.name} link`}"
+            class="px-4 py-2 rounded-xl border border-custom ${hoverBorder} text-xs font-semibold flex items-center gap-2 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
+            ${meta.icon}
+            <span>${meta.name}</span>
+            ${configured
+              ? `<span class="text-sky-400 font-mono-code text-[11px]" aria-hidden="true">↗</span>`
+              : `<span class="flex items-center gap-1 text-[10px] font-mono-code text-muted-custom"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>Add URL</span>`
+            }
+          </button>`;
+      }).join('');
+    }
+
+    function refreshProfileButtonsUI() {
+      const row = document.getElementById('profileButtonsRow');
+      const hint = document.getElementById('profilesEditHint');
+      if (row) row.innerHTML = renderProfileButtonsHtml();
+      if (hint) hint.classList.toggle('hidden', !hasAnyConfiguredProfile());
+    }
+
+    window.handleProfileClick = function (key) {
+      const links = getSavedProfileLinks();
+      const url = links[key];
+      if (url && isValidHttpsUrl(url)) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        openProfileSetupModal(key);
+      }
+    };
+
+    window.openProfileSetupModal = function (key) {
+      const meta = PROFILE_META[key] || PROFILE_META.github;
+      const links = getSavedProfileLinks();
+      const currentUrl = links[key] || '';
+
+      openModal(`
+        <div class="flex items-center justify-between gap-4 pb-4 border-b border-custom">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg accent-bg-soft flex items-center justify-center">${meta.icon}</span>
+            <div>
+              <h2 class="text-lg font-bold leading-tight">Set Up ${meta.name} Profile Link</h2>
+              <p class="text-[11px] font-mono-code text-muted-custom">${currentUrl ? 'Link configured — update or remove below' : 'Link not configured yet'}</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg border border-custom hover:border-sky-400 text-xs font-semibold">Close</button>
+        </div>
+
+        <div class="mt-5 space-y-4">
+          <!-- Platform Switcher Tabs -->
+          <div class="flex gap-2">
+            ${['github', 'linkedin', 'cgtrader'].map(k => `
+              <button type="button" onclick="openProfileSetupModal('${k}')"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${k === key ? 'bg-sky-500/20 accent-text border-sky-400' : 'border-custom text-muted-custom hover:border-sky-400/50'}">
+                ${PROFILE_META[k].name}
+              </button>
+            `).join('')}
+          </div>
+
+          <div>
+            <label for="profileUrlInput" class="block text-xs font-semibold mb-1.5">${meta.name} URL (https://)</label>
+            <input id="profileUrlInput" type="url" value="${currentUrl}" placeholder="${meta.placeholder}"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-custom bg-transparent text-sm font-mono-code focus:outline-none focus:border-sky-400" />
+            <p id="profileUrlErr" class="hidden text-[11px] text-rose-400 mt-1"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-2">
+            <button type="button" onclick="submitProfileLink('${key}')"
+              class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition-colors">
+              Save &amp; Activate Link
+            </button>
+            <button type="button" onclick="copyProfileConfigLine('${key}')"
+              class="px-4 py-2.5 rounded-xl border border-custom hover:border-sky-400 text-xs font-semibold transition-colors">
+              Copy Config Line
+            </button>
+            ${currentUrl ? `
+              <button type="button" onclick="removeProfileLink('${key}')"
+                class="px-4 py-2.5 rounded-xl border border-rose-500/40 text-rose-400 hover:bg-rose-500/10 text-xs font-semibold transition-colors">
+                Remove Link
+              </button>
+            ` : ''}
+          </div>
+
+          <p class="text-[11px] text-muted-custom leading-relaxed pt-2 border-t border-custom">
+            Tip: Saving here activates the button immediately in your browser (<span class="font-mono-code">localStorage</span>). Use <strong>Copy Config Line</strong> to paste it into <span class="font-mono-code">PROFILE_LINKS</span> inside <span class="font-mono-code">index.html</span> before publishing.
+          </p>
+        </div>
+      `);
+    };
+
+    window.submitProfileLink = function (key) {
+      const inp = document.getElementById('profileUrlInput');
+      const err = document.getElementById('profileUrlErr');
+      const val = (inp ? inp.value.trim() : '');
+      if (!val || !isValidHttpsUrl(val)) {
+        if (err) {
+          err.textContent = 'Please enter a valid URL starting with https:// or http://';
+          err.classList.remove('hidden');
+        }
+        return;
+      }
+      saveProfileLink(key, val);
+      refreshProfileButtonsUI();
+      closeModal();
+      showToast(`${PROFILE_META[key].name} link saved & activated!`, 'success');
+    };
+
+    window.copyProfileConfigLine = function (key) {
+      const inp = document.getElementById('profileUrlInput');
+      const val = (inp && inp.value.trim()) || PROFILE_META[key].placeholder;
+      copyTextFallback(`${key}: '${val}',`, `Copied config line for ${PROFILE_META[key].name}`);
+    };
+
+    window.removeProfileLink = function (key) {
+      saveProfileLink(key, '');
+      refreshProfileButtonsUI();
+      closeModal();
+      showToast(`${PROFILE_META[key].name} link removed.`);
+    };
+
+    function renderModalInteractiveWidget(p) {
+      if (p.diagramType === 'stack-demo') {
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <span class="font-mono-code text-xs font-semibold accent-text">Interactive LIFO Stack Visualizer</span>
+            <div class="flex gap-2">
+              <input id="stackInput" type="text" placeholder="Attraction name..." class="px-3 py-1 rounded-lg border border-custom bg-transparent text-xs focus:outline-none focus:border-sky-400" />
+              <button type="button" onclick="stackPush()" class="px-3 py-1 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs">Push</button>
+              <button type="button" onclick="stackPop()" class="px-3 py-1 rounded-lg border border-custom hover:border-rose-400 text-rose-400 font-bold text-xs">Pop</button>
+            </div>
+          </div>
+          <div id="stackVisual" class="flex flex-col-reverse gap-2 min-h-[120px] p-3 rounded-xl border border-dashed border-custom">
+            ${state.stackItems.map((it, idx) => `
+              <div class="flex items-center justify-between px-4 py-2 rounded-lg font-mono-code text-xs ${idx === state.stackItems.length - 1 ? 'bg-sky-500/20 border border-sky-400 accent-text' : 'bg-slate-800/70 border border-slate-700 text-slate-300'}">
+                <span>${it}</span>
+                <span>${idx === state.stackItems.length - 1 ? '← TOP' : `#${idx}`}</span>
+              </div>
+            `).join('')}
+          </div>`;
+      }
+
+      if (p.diagramType === 'chmod-calc') {
+        return `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono-code text-xs font-semibold accent-text">Interactive Octal ↔ Symbolic chmod Calculator</span>
+              <span id="chmodOut" class="font-mono-code text-sm font-bold px-3 py-1 rounded-lg bg-sky-500/20 accent-text">chmod 2770 &nbsp;·&nbsp; drwxrws---</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono-code">
+              ${chmodGroup('Owner (u)', [['uR','r'],['uW','w'],['uX','x']])}
+              ${chmodGroup('Group (g)', [['gR','r'],['gW','w'],['gX','x']])}
+              ${chmodGroup('Others (o)', [['oR','r'],['oW','w'],['oX','x']])}
+              <div class="p-3 rounded-xl border border-custom space-y-2">
+                <div class="text-muted-custom font-semibold">Special Bits</div>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" ${state.chmodBits.sgid ? 'checked' : ''} onchange="toggleChmod('sgid')"/> SGID (g+s)</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" ${state.chmodBits.sticky ? 'checked' : ''} onchange="toggleChmod('sticky')"/> Sticky (o+t)</label>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      if (p.diagramType === 'floorplan-svg') {
+        return `
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono-code text-xs font-semibold accent-text">15' × 25' Cyber Café Network Topology (Interactive Zones)</span>
+            <button type="button" onclick="openLightbox('15\\' × 25\\' Cyber Café Floorplan Topology', getCardMiniPreview('floorplan-svg'))" class="text-[11px] font-mono-code px-2.5 py-1 rounded border border-custom hover:border-sky-400">Expand Lightbox</button>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-4 items-center">
+            <div class="w-full sm:w-2/3">${getCardMiniPreview('floorplan-svg')}</div>
+            <div class="w-full sm:w-1/3 space-y-2 text-xs">
+              <div class="p-2.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10"><strong>Counter / POS:</strong> Billing terminal isolated on VLAN/subnet.</div>
+              <div class="p-2.5 rounded-lg border border-sky-500/30 bg-sky-500/10"><strong>ISP + Core Switch:</strong> Central distribution &amp; router uplink.</div>
+              <div class="p-2.5 rounded-lg border border-violet-500/30 bg-violet-500/10"><strong>PC Zone A–B:</strong> High-throughput Cat6 workstation clusters.</div>
+            </div>
+          </div>`;
+      }
+
+      if (p.diagramType === 'blender-demo') {
+        return `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono-code text-xs font-semibold accent-3d-text">Wireframe vs. Shaded Comparison + Malay Phoneme Morph</span>
+              <span class="font-mono-code text-[11px] text-muted-custom">Shape Key: <strong id="phonemeLabel" class="accent-3d-text">${state.phoneme}</strong></span>
+            </div>
+            <div class="relative w-full h-48 rounded-xl border border-custom overflow-hidden bg-slate-950/60 flex items-center justify-center">
+              <!-- Base Wireframe SVG -->
+              <svg id="blenderMouthSvg" viewBox="0 0 240 160" class="w-56 h-40">
+                <circle cx="120" cy="80" r="62" fill="rgba(167,139,250,0.22)" stroke="#A78BFA" stroke-width="2"/>
+                <circle cx="96" cy="64" r="6" fill="#F8FAFC"/>
+                <circle cx="144" cy="64" r="6" fill="#F8FAFC"/>
+                <ellipse id="mouthShape" cx="120" cy="108" rx="18" ry="11" fill="#38BDF8" stroke="#E2E8F0" stroke-width="2"/>
+              </svg>
+              <div id="wireframeOverlay" class="absolute inset-y-0 left-0 bg-slate-950/85 border-r-2 border-violet-400 flex items-center justify-center overflow-hidden pointer-events-none" style="width: 50%;">
+                <span class="font-mono-code text-[10px] text-violet-300 px-2">WIREFRAME</span>
+              </div>
+            </div>
+            <input id="blenderSlider" type="range" min="0" max="100" value="50" class="w-full studio-slider" />
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              ${['A','E','I','O','U','Rest'].map(v => `
+                <button type="button" onclick="setPhoneme('${v}')" class="px-3 py-1 rounded-lg font-mono-code text-xs border border-custom hover:border-violet-400 transition-colors ${state.phoneme === v ? 'bg-violet-500/20 accent-3d-text border-violet-400' : ''}">${v}</button>
+              `).join('')}
+            </div>
+          </div>`;
+      }
+
+      if (p.diagramType === 'muzium-demo') {
+        const nodes = {
+          home: 'Homepage Hub — Introduces Negeri Sembilan heritage timeline with 3 portal icons.',
+          exhibits: 'Exhibits Portal — Curated Minangkabau architecture & artifact galleries.',
+          heritage: 'Heritage Storyline — Guided narrative connecting cultural milestones.',
+          visit: 'Visitor Info — Opening hours, directions & museum map.'
+        };
+        return `
+          <div class="space-y-3">
+            <span class="font-mono-code text-xs font-semibold accent-3d-text">Clickable Mini Portal Flow Preview</span>
+            <div class="flex flex-wrap gap-2">
+              ${Object.keys(nodes).map(k => `
+                <button type="button" onclick="setMuziumNode('${k}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold capitalize border border-custom hover:border-violet-400 ${state.muziumNode === k ? 'bg-violet-500/20 accent-3d-text border-violet-400' : ''}">${k}</button>
+              `).join('')}
+            </div>
+            <div id="muziumDesc" class="p-3.5 rounded-xl border border-custom text-xs text-muted-custom">${nodes[state.muziumNode]}</div>
+          </div>`;
+      }
+
+      if (p.diagramType === 'roblox-demo') {
+        return `
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono-code text-xs font-semibold accent-3d-text">Playable 2D Side-Scroller Key-Binding Demo</span>
+              <span class="font-mono-code text-[10px] text-muted-custom">A/D Move · S Crouch · S+A/D Roll · Space Jump · S+Space Drop</span>
+            </div>
+            <div class="w-full rounded-xl border border-custom bg-slate-950/80 overflow-hidden">
+              <canvas id="robloxCanvas" class="w-full block" style="height:220px;"></canvas>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2 text-xs font-mono-code select-none">
+              <button type="button" data-rbtn="left" class="r-ctrl-btn px-3 py-1.5 rounded-lg border border-custom hover:border-sky-400 transition-colors" style="touch-action:none;user-select:none;">A (Left)</button>
+              <button type="button" data-rbtn="right" class="r-ctrl-btn px-3 py-1.5 rounded-lg border border-custom hover:border-sky-400 transition-colors" style="touch-action:none;user-select:none;">D (Right)</button>
+              <button type="button" data-rbtn="crouch" class="r-ctrl-btn px-3 py-1.5 rounded-lg border border-custom hover:border-violet-400 transition-colors" style="touch-action:none;user-select:none;">S (Crouch)</button>
+              <button type="button" data-rbtn="rollL" class="r-ctrl-btn px-3 py-1.5 rounded-lg border border-custom hover:border-sky-400 transition-colors" style="touch-action:none;user-select:none;">S+A (Roll L)</button>
+              <button type="button" data-rbtn="rollR" class="r-ctrl-btn px-3 py-1.5 rounded-lg border border-custom hover:border-sky-400 transition-colors" style="touch-action:none;user-select:none;">S+D (Roll R)</button>
+              <button type="button" data-rbtn="jump" class="r-ctrl-btn px-3 py-1.5 rounded-lg border border-custom hover:border-emerald-400 transition-colors" style="touch-action:none;user-select:none;">Space (Jump)</button>
+              <button type="button" data-rbtn="drop" class="r-ctrl-btn px-3 py-1.5 rounded-lg border border-custom hover:border-amber-400 transition-colors" style="touch-action:none;user-select:none;">S+Space (Drop)</button>
+              <button type="button" data-rbtn="reset" class="r-ctrl-btn px-3 py-1.5 rounded-lg border border-custom hover:border-rose-400 text-muted-custom transition-colors" style="touch-action:none;user-select:none;">Reset</button>
+            </div>
+          </div>`;
+      }
+
+      if (p.diagramType === 'storyboard-demo') {
+        const f = STORYBOARD_FRAMES[state.storyboardIdx];
+        return `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-xs font-semibold accent-3d-text">4-Frame Storyboard Carousel</span>
+              <div class="flex gap-2">
+                <button type="button" onclick="stepStoryboard(-1)" class="px-2.5 py-1 rounded border border-custom text-xs font-mono-code">Prev</button>
+                <button type="button" onclick="stepStoryboard(1)" class="px-2.5 py-1 rounded border border-custom text-xs font-mono-code">Next</button>
+              </div>
+            </div>
+            <div id="storyboardCard" class="p-4 rounded-xl border border-custom bg-slate-900/60">
+              <div class="flex items-center justify-between text-xs font-mono-code mb-2">
+                <span class="accent-3d-text font-bold">FRAME ${f.frame} / 04</span>
+                <span class="text-muted-custom">${f.shot} · ${f.angle}</span>
+              </div>
+              <p class="text-sm text-slate-200 leading-relaxed">${f.action}</p>
+            </div>
+          </div>`;
+      }
+
+      // Default diagram with lightbox button
+      return `
+        <div class="flex items-center justify-between mb-3">
+          <span class="font-mono-code text-xs font-semibold accent-text">Technical Diagram Preview</span>
+          <button type="button" onclick="openLightbox('${p.title.replace(/'/g, "\\'")}', getCardMiniPreview('${p.diagramType}'))" class="text-[11px] font-mono-code px-2.5 py-1 rounded border border-custom hover:border-sky-400">Expand Lightbox</button>
+        </div>
+        <div class="flex justify-center">${getCardMiniPreview(p.diagramType)}</div>`;
+    }
+
+    /* Interactive Demo Helpers */
+    window.stackPush = function () {
+      const inp = document.getElementById('stackInput');
+      const val = (inp && inp.value.trim()) || `Attraction #${state.stackItems.length + 1}`;
+      state.stackItems.push(val);
+      if (inp) inp.value = '';
+      renderStackBox();
+    };
+    window.stackPop = function () {
+      if (state.stackItems.length === 0) { showToast('Stack is empty (underflow prevented).', 'error'); return; }
+      const popped = state.stackItems.pop();
+      showToast(`Popped: ${popped}`);
+      renderStackBox();
+    };
+    function renderStackBox() {
+      const box = document.getElementById('stackVisual');
+      if (!box) return;
+      box.innerHTML = state.stackItems.length === 0
+        ? `<div class="text-center text-xs font-mono-code text-muted-custom py-6">Stack is empty — click Push to add an item</div>`
+        : state.stackItems.map((it, idx) => `
+          <div class="flex items-center justify-between px-4 py-2 rounded-lg font-mono-code text-xs ${idx === state.stackItems.length - 1 ? 'bg-sky-500/20 border border-sky-400 accent-text' : 'bg-slate-800/70 border border-slate-700 text-slate-300'}">
+            <span>${it}</span>
+            <span>${idx === state.stackItems.length - 1 ? '← TOP' : `#${idx}`}</span>
+          </div>`).join('');
+    }
+
+    function chmodGroup(title, pairs) {
+      return `<div class="p-3 rounded-xl border border-custom space-y-2">
+        <div class="text-muted-custom font-semibold">${title}</div>
+        ${pairs.map(([k, lbl]) => `<label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" ${state.chmodBits[k] ? 'checked' : ''} onchange="toggleChmod('${k}')"/> ${lbl}</label>`).join('')}
+      </div>`;
+    }
+    window.toggleChmod = function (key) {
+      state.chmodBits[key] = !state.chmodBits[key];
+      updateChmodDisplay();
+    };
+    function updateChmodDisplay() {
+      const b = state.chmodBits;
+      const spec = (b.sgid ? 2 : 0) + (b.sticky ? 1 : 0);
+      const u = (b.uR ? 4 : 0) + (b.uW ? 2 : 0) + (b.uX ? 1 : 0);
+      const g = (b.gR ? 4 : 0) + (b.gW ? 2 : 0) + (b.gX ? 1 : 0);
+      const o = (b.oR ? 4 : 0) + (b.oW ? 2 : 0) + (b.oX ? 1 : 0);
+      const sym = `d${b.uR?'r':'-'}${b.uW?'w':'-'}${b.uX?'x':'-'}${b.gR?'r':'-'}${b.gW?'w':'-'}${b.sgid?(b.gX?'s':'S'):(b.gX?'x':'-')}${b.oR?'r':'-'}${b.oW?'w':'-'}${b.sticky?(b.oX?'t':'T'):(b.oX?'x':'-')}`;
+      const el = document.getElementById('chmodOut');
+      if (el) el.textContent = `chmod ${spec}${u}${g}${o}  ·  ${sym}`;
+    }
+
+    function bindBlenderSlider() {
+      const slider = document.getElementById('blenderSlider');
+      const overlay = document.getElementById('wireframeOverlay');
+      if (slider && overlay) {
+        slider.addEventListener('input', () => {
+          overlay.style.width = `${slider.value}%`;
+        });
+      }
+    }
+    window.setPhoneme = function (v) {
+      state.phoneme = v;
+      const lbl = document.getElementById('phonemeLabel');
+      const m = document.getElementById('mouthShape');
+      if (lbl) lbl.textContent = v;
+      if (m) {
+        const dims = { A: [18, 12], E: [20, 6], I: [16, 4], O: [10, 12], U: [7, 8], Rest: [15, 2] };
+        m.setAttribute('rx', dims[v][0]);
+        m.setAttribute('ry', dims[v][1]);
+      }
+    };
+
+    window.setMuziumNode = function (k) {
+      state.muziumNode = k;
+      const nodes = {
+        home: 'Homepage Hub — Introduces Negeri Sembilan heritage timeline with 3 portal icons.',
+        exhibits: 'Exhibits Portal — Curated Minangkabau architecture & artifact galleries.',
+        heritage: 'Heritage Storyline — Guided narrative connecting cultural milestones.',
+        visit: 'Visitor Info — Opening hours, directions & museum map.'
+      };
+      const el = document.getElementById('muziumDesc');
+      if (el) el.textContent = nodes[k];
+    };
+
+    window.stepStoryboard = function (delta) {
+      state.storyboardIdx = (state.storyboardIdx + delta + STORYBOARD_FRAMES.length) % STORYBOARD_FRAMES.length;
+      const f = STORYBOARD_FRAMES[state.storyboardIdx];
+      const card = document.getElementById('storyboardCard');
+      if (card) {
+        card.innerHTML = `<div class="flex items-center justify-between text-xs font-mono-code mb-2">
+          <span class="accent-3d-text font-bold">FRAME ${f.frame} / 04</span>
+          <span class="text-muted-custom">${f.shot} · ${f.angle}</span>
+        </div>
+        <p class="text-sm text-slate-200 leading-relaxed">${f.action}</p>`;
+      }
+    };
+
+    /* Case Study Project Modal */
+    window.openProjectModal = function (domain, id) {
+      const list = PROJECTS[domain];
+      if (!list) return;
+      const p = list.find(item => item.id === id);
+      if (!p) return;
+
+      const domainLabel = PAGE_META[domain] ? PAGE_META[domain].title : domain;
+      const accentBadge = domain === 'creative' ? 'accent-3d-bg-soft' : 'accent-bg-soft';
+
+      openModal(`
+        <div class="space-y-6">
+          <!-- Modal Breadcrumb & Close -->
+          <div class="flex items-start justify-between gap-4 pb-4 border-b border-custom">
+            <div class="font-mono-code text-xs text-muted-custom flex flex-wrap items-center gap-1.5">
+              <span>Work</span>
+              <span class="opacity-40">/</span>
+              <span>${domainLabel}</span>
+              <span class="opacity-40">/</span>
+              <span class="accent-text font-semibold">${p.title}</span>
+            </div>
+            <button type="button" onclick="closeModal()" class="shrink-0 px-3 py-1.5 rounded-lg border border-custom hover:border-sky-400 text-xs font-semibold">Close</button>
+          </div>
+
+          <!-- Header -->
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="font-mono-code text-[11px] font-semibold px-2.5 py-0.5 rounded-md ${accentBadge}">${p.course}</span>
+              ${p.tags.map(t => `<span class="font-mono-code text-[10px] px-2 py-0.5 rounded border border-custom text-muted-custom">${t}</span>`).join('')}
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">${p.title}</h2>
+            <p class="font-mono-code text-xs text-muted-custom mt-2">Role: ${p.role} &nbsp;|&nbsp; ${p.collaborators}</p>
+          </div>
+
+          <!-- Interactive Widget / Visual Diagram -->
+          <div class="rounded-2xl border border-custom p-4 sm:p-5 bg-slate-500/5">
+            ${renderModalInteractiveWidget(p)}
+          </div>
+
+          <!-- Problem / Solution / Outcome Breakdown -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+            <div class="p-4 rounded-xl border border-custom">
+              <div class="font-mono-code font-bold uppercase tracking-wider text-muted-custom mb-2">Problem</div>
+              <p class="text-muted-custom">${p.problem}</p>
+            </div>
+            <div class="p-4 rounded-xl border border-custom">
+              <div class="font-mono-code font-bold uppercase tracking-wider accent-text mb-2">Solution Highlights</div>
+              <p class="text-muted-custom">${p.solution}</p>
+            </div>
+            <div class="p-4 rounded-xl border border-custom">
+              <div class="font-mono-code font-bold uppercase tracking-wider text-emerald-500 dark:text-emerald-400 mb-2">Outcome</div>
+              <p class="text-muted-custom">${p.outcome}</p>
+            </div>
+          </div>
+        </div>
+      `);
+
+      // Initialize interactive modal widgets after DOM insertion
+      if (p.diagramType === 'chmod-calc') updateChmodDisplay();
+      if (p.diagramType === 'blender-demo') bindBlenderSlider();
+      if (p.diagramType === 'roblox-demo') initRobloxDemo();
+    };
+
+    /* Printable CV Modal */
+    window.openCvModal = function () {
+      openModal(`
+        <div class="no-print flex items-center justify-between pb-4 border-b border-custom mb-4">
+          <span class="font-mono-code text-xs accent-text font-semibold">Printable CV Preview</span>
+          <div class="flex gap-2">
+            <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs">Print / Save PDF</button>
+            <button type="button" onclick="closeModal()" class="px-3 py-1.5 rounded-lg border border-custom text-xs font-semibold">Close</button>
+          </div>
+        </div>
+        <div id="cvPrintArea" class="bg-white text-slate-900 p-6 sm:p-8 rounded-xl space-y-5 text-sm">
+          <div class="border-b border-slate-200 pb-4">
+            <h1 class="text-2xl font-extrabold tracking-tight">Edmond Chen Qian Liang</h1>
+            <p class="text-slate-600 font-medium mt-0.5">BITM (S1G1) Student · FTMK, Universiti Teknikal Malaysia Melaka (UTeM)</p>
+            <p class="text-xs text-slate-500 mt-1">Seremban / Melaka, Malaysia &nbsp;|&nbsp; legendaryedmond69@gmail.com</p>
+          </div>
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-sky-700 mb-2">Academic History</h2>
+            <ul class="space-y-1.5 text-xs">
+              <li><strong>UTeM (FTMK) — Current:</strong> Bachelor of Information Technology (BITM S1G1)</li>
+              <li><strong>STPM:</strong> Completed Pre-University studies incl. Mathematics (T)</li>
+              <li><strong>SMK Methodist ACS(M) (2018–2023):</strong> SPM</li>
+              <li><strong>SJK(C) San Min (2012–2017):</strong> UPSR (4A)</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-sky-700 mb-2">Selected Technical Projects</h2>
+            <ul class="space-y-1.5 text-xs">
+              <li><strong>Gym Membership Management System (BITU 2913):</strong> C++ &amp; MySQL integration with business rules.</li>
+              <li><strong>Melaka Tourism C++ Stacks:</strong> Array &amp; linked-list LIFO stack implementations.</li>
+              <li><strong>Cyber Café Network Design (BITS 1313):</strong> 15' × 25' topology, IP scheme &amp; hardware budget.</li>
+              <li><strong>Fedora 44 DHCP &amp; Linux Admin Labs:</strong> dhcpd deployment, chmod 770 / SGID / sticky bit security.</li>
+              <li><strong>3D Character &amp; Malay Lip-Sync:</strong> Blender modeling, rigging &amp; vowel shape keys.</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-sky-700 mb-1.5">Technical Stack</h2>
+            <p class="text-xs text-slate-700">C++, Java, MySQL, Roblox Luau, Fedora 44 Linux, PowerShell, DHCP, Blender, Figma, Visual Paradigm, draw.io, HTML/CSS/JS.</p>
+          </div>
+        </div>
+      `);
+    };
+
+    /* HCI Notes Modal */
+    document.getElementById('hciNotesBtn').addEventListener('click', () => {
+      openModal(`
+        <div class="flex items-center justify-between pb-4 border-b border-custom mb-5">
+          <h2 class="text-xl font-bold">HCI Design Rationale &amp; Principles</h2>
+          <button type="button" onclick="closeModal()" class="px-3 py-1.5 rounded-lg border border-custom text-xs font-semibold">Close</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+          <div class="p-4 rounded-xl border border-custom">
+            <div class="font-mono-code font-bold accent-text mb-1.5">1. 60-30-10 Color Rule</div>
+            <p class="text-muted-custom">Dark mode default: 60% deep slate (#0B1120), 30% elevated cards (#131C31), 10% sky-cyan accent (#38BDF8) + soft violet (#A78BFA) strictly for 3D/Creative tags. Light mode maintains WCAG AA contrast.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-custom">
+            <div class="font-mono-code font-bold accent-text mb-1.5">2. Typography Hierarchy</div>
+            <p class="text-muted-custom"><strong>Plus Jakarta Sans</strong> handles headings/UI/body legibility while <strong>JetBrains Mono</strong> distinguishes course codes, metrics, terminal outputs, and badges.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-custom">
+            <div class="font-mono-code font-bold accent-text mb-1.5">3. Information Architecture (7 Pages)</div>
+            <p class="text-muted-custom">Flat hash-routed sitemap: Home → About → Academic → Work (Software, Networking, Creative) → Contact. Breadcrumbs &amp; Page 0X / 07 counter prevent disorientation.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-custom">
+            <div class="font-mono-code font-bold accent-text mb-1.5">4. Progressive Disclosure &amp; Interaction</div>
+            <p class="text-muted-custom">Quick Scan vs. Detailed density toggle serves both fast recruiters and evaluators. Rich modals host live demos: LIFO Stack visualizer, chmod calculator, Blender slider &amp; Roblox mini-canvas.</p>
+          </div>
+        </div>
+      `);
+    });
+
+    /* Lightbox */
+    window.openLightbox = function (title, html) {
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxBody').innerHTML = html;
+      document.getElementById('lightboxBackdrop').classList.remove('hidden');
+    };
+    document.getElementById('lightboxCloseBtn').addEventListener('click', () => {
+      document.getElementById('lightboxBackdrop').classList.add('hidden');
+    });
+
+    /* Command Palette (Ctrl+K) */
+    const CMD_ITEMS = [
+      { label: 'Page 01: Home / Hero', action: () => location.hash = '#/home' },
+      { label: 'Page 02: About & Personal Qualities', action: () => location.hash = '#/about' },
+      { label: 'Page 03: Academic History & Toolkit', action: () => location.hash = '#/academic' },
+      { label: 'Page 04: Work — Software & Systems', action: () => location.hash = '#/work/software' },
+      { label: 'Page 05: Work — Networking & Linux', action: () => location.hash = '#/work/networking' },
+      { label: 'Page 06: Work — Creative, 3D & Interactive', action: () => location.hash = '#/work/creative' },
+      { label: 'Page 07: Contact & Connect', action: () => location.hash = '#/contact' },
+      { label: 'Action: Preview Printable CV', action: () => openCvModal() },
+      { label: 'Action: Toggle Light / Dark Mode', action: () => toggleTheme() },
+      { label: 'Action: Toggle Detailed / Quick Scan', action: () => toggleDensity() },
+    ];
+    function openCmdPalette() {
+      document.getElementById('cmdBackdrop').classList.remove('hidden');
+      const inp = document.getElementById('cmdSearchInput');
+      inp.value = '';
+      renderCmdResults('');
+      setTimeout(() => inp.focus(), 50);
+    }
+    function closeCmdPalette() {
+      document.getElementById('cmdBackdrop').classList.add('hidden');
+    }
+    function renderCmdResults(q) {
+      const box = document.getElementById('cmdResults');
+      const hits = CMD_ITEMS.filter(i => i.label.toLowerCase().includes(q.toLowerCase()));
+      box.innerHTML = hits.map((item, idx) => `
+        <button type="button" onclick="execCmd(${idx}, '${q.replace(/'/g, "\\'")}')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-medium hover:bg-sky-500/15 hover:accent-text transition-colors flex items-center justify-between">
+          <span>${item.label}</span>
+          <span class="font-mono-code text-[10px] opacity-60">↵</span>
+        </button>
+      `).join('') || `<div class="p-4 text-xs text-muted-custom text-center">No matching commands.</div>`;
+    }
+    window.execCmd = function (idx, q) {
+      const hits = CMD_ITEMS.filter(i => i.label.toLowerCase().includes(q.toLowerCase()));
+      if (hits[idx]) {
+        closeCmdPalette();
+        hits[idx].action();
+      }
+    };
+
+    /* =====================================================================
+       FIX 1: ROBLOX 2D SIDE-SCROLLER PHYSICS DEMO (FEET-ANCHORED & SWEPT)
+    ===================================================================== */
+    function initRobloxDemo() {
+      cleanupRoblox();
+      const canvas = document.getElementById('robloxCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const LOGICAL_W = 720;
+      const LOGICAL_H = 220;
+      const FLOOR_Y = 192;
+      const plat = { x: 190, w: 260, y: 130, h: 10 };
+
+      const GRAVITY = 1520;
+      const JUMP_VEL = -530;
+      const MOVE_SPEED = 240;
+      const CROUCH_SPEED = 110;
+      const ROLL_SPEED = 390;
+      const ROLL_DURATION = 0.28;
+      const ROLL_COOLDOWN = 0.45;
+      const COYOTE_TIME = 0.10;
+      const JUMP_BUFFER = 0.10;
+
+      // Coordinates anchored at FEET bottom-center (x = center, y = feet bottom edge)
+      const player = {
+        x: 120,
+        y: FLOOR_Y,
+        vx: 0,
+        vy: 0,
+        w: 28,
+        h: 36,
+        facing: 1,
+        grounded: true,
+        onPlatform: false,
+        crouching: false,
+        rollTimer: 0,
+        rollCooldown: 0,
+        rollDir: 1,
+        dropTimer: 0,
+        coyoteTimer: 0,
+        jumpBuffer: 0,
+        state: 'IDLE',
+        hudNote: '',
+        hudNoteTimer: 0
+      };
+
+      const afterimages = [];
+      const keys = { left: false, right: false, down: false };
+
+      function resetPlayer() {
+        player.x = 120;
+        player.y = FLOOR_Y;
+        player.vx = 0;
+        player.vy = 0;
+        player.w = 28;
+        player.h = 36;
+        player.facing = 1;
+        player.grounded = true;
+        player.onPlatform = false;
+        player.crouching = false;
+        player.rollTimer = 0;
+        player.rollCooldown = 0;
+        player.dropTimer = 0;
+        player.coyoteTimer = 0;
+        player.jumpBuffer = 0;
+        player.state = 'IDLE';
+        player.hudNote = '';
+        player.hudNoteTimer = 0;
+        afterimages.length = 0;
+      }
+
+      function setHudNote(text) {
+        player.hudNote = text;
+        player.hudNoteTimer = 2.0;
+      }
+
+      function triggerRoll(dir) {
+        if (player.rollTimer > 0 || player.rollCooldown > 0) return;
+        player.rollDir = dir;
+        player.facing = dir;
+        player.rollTimer = ROLL_DURATION;
+        player.rollCooldown = ROLL_COOLDOWN;
+        player.w = 30;
+        player.h = 22;
+      }
+
+      function triggerJumpOrDrop() {
+        if (keys.down) {
+          if (player.onPlatform) {
+            player.dropTimer = 0.26;
+            player.y = plat.y + 6;
+            player.vy = 150;
+            player.grounded = false;
+            player.onPlatform = false;
+            player.coyoteTimer = 0;
+            player.state = 'DROP';
+          } else if (player.grounded) {
+            setHudNote('Solid floor — jump onto purple platform first');
+          }
+          return;
+        }
+        player.jumpBuffer = JUMP_BUFFER;
+      }
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = LOGICAL_W * dpr;
+        canvas.height = LOGICAL_H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+
+      function highlightBtn(name, active) {
+        const btn = document.querySelector(`[data-rbtn="${name}"]`);
+        if (!btn) return;
+        btn.classList.toggle('bg-sky-500/25', active && name !== 'crouch');
+        btn.classList.toggle('border-sky-400', active && name !== 'crouch');
+        btn.classList.toggle('bg-violet-500/25', active && name === 'crouch');
+        btn.classList.toggle('border-violet-400', active && name === 'crouch');
+      }
+
+      function isTypingTarget(el) {
+        return el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT');
+      }
+
+      function onKeyDown(e) {
+        if (isTypingTarget(e.target)) return;
+        const k = e.key.toLowerCase();
+        if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
+          e.preventDefault();
+        }
+        if (k === 'a' || k === 'arrowleft') {
+          keys.left = true;
+          highlightBtn('left', true);
+          if (keys.down) triggerRoll(-1);
+        }
+        if (k === 'd' || k === 'arrowright') {
+          keys.right = true;
+          highlightBtn('right', true);
+          if (keys.down) triggerRoll(1);
+        }
+        if (k === 's' || k === 'arrowdown') {
+          keys.down = true;
+          highlightBtn('crouch', true);
+        }
+        if (k === ' ' || k === 'w' || k === 'arrowup') {
+          if (!e.repeat) {
+            triggerJumpOrDrop();
+            highlightBtn(keys.down ? 'drop' : 'jump', true);
+          }
+        }
+      }
+
+      function onKeyUp(e) {
+        const k = e.key.toLowerCase();
+        if (k === 'a' || k === 'arrowleft') { keys.left = false; highlightBtn('left', false); }
+        if (k === 'd' || k === 'arrowright') { keys.right = false; highlightBtn('right', false); }
+        if (k === 's' || k === 'arrowdown') { keys.down = false; highlightBtn('crouch', false); }
+        if (k === ' ' || k === 'w' || k === 'arrowup') { highlightBtn('jump', false); highlightBtn('drop', false); }
+      }
+
+      function onBlur() {
+        keys.left = keys.right = keys.down = false;
+        document.querySelectorAll('.r-ctrl-btn').forEach(b => {
+          b.classList.remove('bg-sky-500/25', 'border-sky-400', 'bg-violet-500/25', 'border-violet-400');
+        });
+      }
+
+      window.addEventListener('keydown', onKeyDown);
+      window.addEventListener('keyup', onKeyUp);
+      window.addEventListener('blur', onBlur);
+
+      // Continuous press-and-hold pointer bindings for on-screen buttons
+      const btnListeners = [];
+      document.querySelectorAll('.r-ctrl-btn').forEach(btn => {
+        const act = btn.getAttribute('data-rbtn');
+        const downHandler = (e) => {
+          e.preventDefault();
+          highlightBtn(act, true);
+          if (act === 'left') keys.left = true;
+          else if (act === 'right') keys.right = true;
+          else if (act === 'crouch') keys.down = true;
+          else if (act === 'rollL') triggerRoll(-1);
+          else if (act === 'rollR') triggerRoll(1);
+          else if (act === 'jump') {
+            player.jumpBuffer = JUMP_BUFFER;
+          } else if (act === 'drop') {
+            if (player.onPlatform) {
+              player.dropTimer = 0.26;
+              player.y = plat.y + 6;
+              player.vy = 150;
+              player.grounded = false;
+              player.onPlatform = false;
+              player.coyoteTimer = 0;
+              player.state = 'DROP';
+            } else if (player.grounded) {
+              setHudNote('Solid floor — jump onto purple platform first');
+            }
+          } else if (act === 'reset') {
+            resetPlayer();
+          }
+        };
+        const upHandler = () => {
+          highlightBtn(act, false);
+          if (act === 'left') keys.left = false;
+          else if (act === 'right') keys.right = false;
+          else if (act === 'crouch') keys.down = false;
+        };
+        btn.addEventListener('pointerdown', downHandler);
+        btn.addEventListener('pointerup', upHandler);
+        btn.addEventListener('pointerleave', upHandler);
+        btn.addEventListener('pointercancel', upHandler);
+        btnListeners.push({ btn, downHandler, upHandler });
+      });
+
+      state.robloxCleanup = () => {
+        window.removeEventListener('keydown', onKeyDown);
+        window.removeEventListener('keyup', onKeyUp);
+        window.removeEventListener('blur', onBlur);
+        btnListeners.forEach(({ btn, downHandler, upHandler }) => {
+          btn.removeEventListener('pointerdown', downHandler);
+          btn.removeEventListener('pointerup', upHandler);
+          btn.removeEventListener('pointerleave', upHandler);
+          btn.removeEventListener('pointercancel', upHandler);
+        });
+      };
+
+      let last = performance.now();
+
+      function step(now) {
+        const dt = Math.min((now - last) / 1000, 0.033);
+        last = now;
+
+        // Timers
+        if (player.rollCooldown > 0) player.rollCooldown = Math.max(0, player.rollCooldown - dt);
+        if (player.dropTimer > 0) player.dropTimer = Math.max(0, player.dropTimer - dt);
+        if (player.jumpBuffer > 0) player.jumpBuffer = Math.max(0, player.jumpBuffer - dt);
+        if (player.hudNoteTimer > 0) player.hudNoteTimer = Math.max(0, player.hudNoteTimer - dt);
+
+        if (player.grounded) player.coyoteTimer = COYOTE_TIME;
+        else if (player.coyoteTimer > 0) player.coyoteTimer = Math.max(0, player.coyoteTimer - dt);
+
+        // Horizontal velocity & hitbox state
+        if (player.rollTimer > 0) {
+          player.rollTimer = Math.max(0, player.rollTimer - dt);
+          player.vx = player.rollDir * ROLL_SPEED;
+          player.w = 30;
+          player.h = 22;
+          player.crouching = false;
+          if (Math.random() < 0.7) {
+            afterimages.push({ x: player.x, y: player.y, w: player.w, h: player.h, alpha: 0.45 });
+          }
+        } else {
+          const moveDir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+          if (moveDir !== 0) player.facing = moveDir;
+          player.crouching = keys.down && player.grounded;
+          player.w = 28;
+          player.h = player.crouching ? 20 : 36;
+          player.vx = moveDir * (player.crouching ? CROUCH_SPEED : MOVE_SPEED);
+        }
+
+        // Jump buffer + Coyote time
+        if (player.jumpBuffer > 0 && player.coyoteTimer > 0) {
+          player.vy = JUMP_VEL;
+          player.grounded = false;
+          player.onPlatform = false;
+          player.coyoteTimer = 0;
+          player.jumpBuffer = 0;
+          player.rollTimer = 0;
+        }
+
+        // Apply movement & gravity with swept previous Y
+        const prevY = player.y;
+        player.x += player.vx * dt;
+        player.vy += GRAVITY * dt;
+        player.y += player.vy * dt;
+
+        // Horizontal wall clamp
+        const halfW = player.w / 2;
+        if (player.x < halfW + 8) player.x = halfW + 8;
+        if (player.x > LOGICAL_W - halfW - 8) player.x = LOGICAL_W - halfW - 8;
+
+        // Collision resolution
+        player.grounded = false;
+        const wasOnPlat = player.onPlatform;
+        player.onPlatform = false;
+
+        const horizOverlap = (player.x + halfW > plat.x) && (player.x - halfW < plat.x + plat.w);
+
+        // Swept one-way purple platform collision
+        if (player.vy >= 0 && player.dropTimer <= 0 && horizOverlap) {
+          const crossed = (prevY <= plat.y + 4) && (player.y >= plat.y);
+          const stickOnPlat = wasOnPlat && Math.abs(player.y - plat.y) <= 8;
+          if (crossed || stickOnPlat) {
+            player.y = plat.y;
+            player.vy = 0;
+            player.grounded = true;
+            player.onPlatform = true;
+          }
+        }
+
+        // Solid floor collision
+        if (player.y >= FLOOR_Y) {
+          player.y = FLOOR_Y;
+          player.vy = 0;
+          player.grounded = true;
+          player.onPlatform = false;
+        }
+
+        // Animation state label
+        if (player.dropTimer > 0) player.state = 'DROP';
+        else if (player.rollTimer > 0) player.state = 'ROLL';
+        else if (!player.grounded) player.state = player.vy < 0 ? 'JUMP' : 'FALL';
+        else if (player.crouching) player.state = 'CROUCH';
+        else if (Math.abs(player.vx) > 5) player.state = 'RUN';
+        else player.state = 'IDLE';
+
+        // Update ghost afterimages
+        for (let i = afterimages.length - 1; i >= 0; i--) {
+          afterimages[i].alpha -= dt * 2.2;
+          if (afterimages[i].alpha <= 0) afterimages.splice(i, 1);
+        }
+
+        // === RENDER ===
+        ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+        // Subtle background grid
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < LOGICAL_W; gx += 40) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, LOGICAL_H); ctx.stroke();
+        }
+
+        // Solid Floor
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(0, FLOOR_Y, LOGICAL_W, LOGICAL_H - FLOOR_Y);
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(0, FLOOR_Y, LOGICAL_W, 2);
+
+        // One-way Purple Platform (glow top edge when player is aligned above it)
+        const alignedAbove = horizOverlap && player.y <= plat.y + 4;
+        ctx.fillStyle = '#A78BFA';
+        ctx.beginPath();
+        ctx.roundRect(plat.x, plat.y, plat.w, plat.h, 4);
+        ctx.fill();
+        if (alignedAbove) {
+          ctx.save();
+          ctx.shadowColor = '#C4B5FD';
+          ctx.shadowBlur = 10;
+          ctx.fillStyle = '#EDE9FE';
+          ctx.fillRect(plat.x + 2, plat.y, plat.w - 4, 2.5);
+          ctx.restore();
+        }
+
+        // Draw Roll Afterimages
+        afterimages.forEach(img => {
+          ctx.fillStyle = `rgba(56, 189, 248, ${img.alpha})`;
+          ctx.beginPath();
+          ctx.roundRect(img.x - img.w / 2, img.y - img.h, img.w, img.h, 6);
+          ctx.fill();
+        });
+
+        // Draw Player (feet bottom-center anchored)
+        ctx.save();
+        ctx.translate(player.x, player.y);
+        if (player.rollTimer > 0) {
+          const progress = 1 - (player.rollTimer / ROLL_DURATION);
+          ctx.translate(0, -player.h / 2);
+          ctx.rotate(player.rollDir * progress * Math.PI * 2);
+          ctx.fillStyle = '#38BDF8';
+          ctx.beginPath();
+          ctx.roundRect(-player.w / 2, -player.h / 2, player.w, player.h, 8);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = '#38BDF8';
+          ctx.beginPath();
+          ctx.roundRect(-player.w / 2, -player.h, player.w, player.h, 6);
+          ctx.fill();
+          // Eye / Facing indicator
+          ctx.fillStyle = '#0F172A';
+          const eyeX = player.facing > 0 ? 5 : -9;
+          ctx.fillRect(eyeX, -player.h + 7, 4, 4);
+        }
+        ctx.restore();
+
+        // In-Canvas Live Monospace HUD
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#94A3B8';
+        ctx.fillText(`STATE: ${player.state}`, 14, 22);
+        ctx.fillStyle = player.onPlatform ? '#C4B5FD' : '#38BDF8';
+        ctx.fillText(`SURFACE: ${player.onPlatform ? 'PLATFORM' : 'FLOOR'}`, 140, 22);
+
+        if (player.hudNoteTimer > 0 && player.hudNote) {
+          ctx.fillStyle = '#FBBF24';
+          ctx.fillText(player.hudNote, 320, 22);
+        }
+
+        state.robloxAnimId = requestAnimationFrame(step);
+      }
+
+      state.robloxAnimId = requestAnimationFrame(step);
+    }
+
+    /* =====================================================================
+       GLOBAL EVENT LISTENERS & INITIALIZATION
+    ===================================================================== */
+    document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+    document.getElementById('densityToggleBtn').addEventListener('click', toggleDensity);
+    document.getElementById('mobileDensityBtn').addEventListener('click', toggleDensity);
+    document.getElementById('cmdPaletteBtn').addEventListener('click', openCmdPalette);
+    document.getElementById('mobileCmdBtn').addEventListener('click', openCmdPalette);
+    document.getElementById('cmdCloseBtn').addEventListener('click', closeCmdPalette);
+    document.getElementById('cmdSearchInput').addEventListener('input', (e) => renderCmdResults(e.target.value));
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileDrawer').classList.toggle('hidden');
+    });
+
+    // Work Dropdown toggle
+    document.getElementById('workDropdownBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const menu = document.getElementById('workDropdownMenu');
+      const chev = document.getElementById('workDropdownChevron');
+      const open = menu.classList.toggle('hidden');
+      chev.style.transform = open ? 'rotate(0deg)' : 'rotate(180deg)';
+    });
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('workDropdownWrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        document.getElementById('workDropdownMenu').classList.add('hidden');
+        document.getElementById('workDropdownChevron').style.transform = 'rotate(0deg)';
+      }
+    });
+
+    // Close modals on backdrop click or Esc
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+    document.getElementById('cmdBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'cmdBackdrop') closeCmdPalette();
+    });
+    document.getElementById('lightboxBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'lightboxBackdrop') document.getElementById('lightboxBackdrop').classList.add('hidden');
+    });
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCmdPalette();
+      } else if (e.key === 'Escape') {
+        closeModal();
+        closeCmdPalette();
+        document.getElementById('lightboxBackdrop').classList.add('hidden');
+        document.getElementById('workDropdownMenu').classList.add('hidden');
+      }
+    });
+
+    window.addEventListener('hashchange', renderRoute);
+
+    window.onload = function () {
+      applyTheme(state.theme);
+      updateDensityUI();
+      if (!window.location.hash) window.location.hash = '#/home';
+      renderRoute();
+    };
+  </script>
+</body>
+</html>
