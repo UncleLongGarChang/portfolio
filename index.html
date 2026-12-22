@@ -14,60 +14,67 @@
       --accent: #38bdf8;
       --accent-2: #818cf8;
       --border: #1e293b;
+      --success: #34d399;
     }
     body.light {
       --bg: #f1f5f9;
       --surface: #ffffff;
-      --surface-2: #e2e8f0;
+      --surface-2: #eef2f7;
       --text: #0f172a;
       --muted: #475569;
       --accent: #0284c7;
       --accent-2: #4f46e5;
       --border: #cbd5e1;
+      --success: #059669;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: Inter, system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.10), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(129, 140, 248, 0.11), transparent 38%),
+        var(--bg);
       color: var(--text);
       line-height: 1.55;
+      min-height: 100vh;
     }
+    code, pre, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    /* Header & Nav */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      position: sticky; top: 0; z-index: 40;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
       padding: 12px 24px;
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.01em; }
     .brand-badge {
-      width: 32px; height: 32px; border-radius: 8px;
-      display: grid; place-items: center;
+      width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #04101c; font-size: 13px; font-weight: 800;
+      color: #04101c; font-weight: 800; font-size: 13px;
     }
     nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     nav a, nav button {
       background: transparent; border: 1px solid transparent; color: var(--text);
       text-decoration: none; padding: 7px 11px; border-radius: 8px;
-      font-size: 13px; cursor: pointer; font-family: inherit;
+      font-size: 13px; cursor: pointer; font-family: inherit; transition: .15s ease;
     }
-    nav a.active { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+    nav a:hover, nav button:hover { border-color: var(--border); background: var(--surface-2); }
+    nav a.active {
+      border-color: var(--accent); color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 600;
+    }
     .dropdown { position: relative; }
     .dropdown-menu {
-      display: none; position: absolute; top: 100%; left: 0; min-width: 225px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-      padding: 6px; box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      display: none; position: absolute; top: calc(100% + 6px); left: 0; min-width: 245px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 6px; box-shadow: 0 18px 40px rgba(0,0,0,0.4);
     }
-    .dropdown:hover .dropdown-menu, .dropdown.open .dropdown-menu { display: block; }
+    .dropdown.open .dropdown-menu { display: block; }
     .dropdown-menu a { display: block; margin: 2px 0; }
     .pill-btn {
       border: 1px solid var(--border) !important;
@@ -76,59 +83,129 @@
       font-weight: 600;
     }
     .primary-btn {
-      border: none; background: var(--accent); color: #04101c;
-      font-weight: 700; padding: 9px 15px; border-radius: 9px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      border: none; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04101c; font-weight: 700; padding: 9px 15px; border-radius: 9px;
+      cursor: pointer; text-decoration: none; font-size: 13.5px;
     }
-    main { max-width: 1100px; margin: 28px auto 64px; padding: 0 20px; }
-    .page-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; color: var(--muted); font-size: 13px; }
+
+    /* Layout */
+    main { max-width: 1140px; margin: 26px auto 72px; padding: 0 20px; }
+    .page-meta {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 16px; color: var(--muted); font-size: 12.5px;
+    }
+    .page-badge {
+      padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--accent); font-weight: 700; font-size: 11px; letter-spacing: .04em;
+    }
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 22px; margin-bottom: 18px;
+      border-radius: 16px; padding: 22px; margin-bottom: 18px;
     }
-    .hero { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 22px; align-items: center; }
-    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
-    h1 { margin: 8px 0 10px; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .hero { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 24px; align-items: center; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    h1 { margin: 8px 0 10px; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -0.02em; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
-    .stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-    .stat strong { font-size: 22px; color: var(--accent); display: block; }
+    .stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .stat strong { font-size: 21px; color: var(--accent); display: block; }
+
     .tag {
-      display: inline-block; font-size: 12px; padding: 3px 9px; border-radius: 999px;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); margin-right: 6px;
+      display: inline-block; font-size: 11.5px; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); margin: 0 6px 6px 0;
     }
-    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip {
+      font-size: 11.5px; padding: 4px 9px; border-radius: 7px;
+      background: color-mix(in srgb, var(--accent) 10%, var(--surface-2));
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+      color: var(--text);
+    }
+
+    /* Quick Scan mode */
+    body.quick-scan .card-body-copy,
+    body.quick-scan .card-preview,
+    body.quick-scan .chip-row { display: none; }
+
+    /* Filters */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
     .filter-btn {
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 999px; font-size: 13px; cursor: pointer;
+      padding: 6px 13px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
     }
     .filter-btn.active { background: var(--accent); color: #04101c; border-color: var(--accent); font-weight: 700; }
-    body.quick-scan .card-body-copy { display: none; }
-    canvas.wire-box { width: 100%; height: 260px; border-radius: 12px; background: #050913; border: 1px solid var(--border); display: block; }
-    .social-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+
+    /* Project Card Previews */
+    .card-preview {
+      height: 118px; border-radius: 11px; border: 1px solid var(--border);
+      background: #060b16; padding: 12px; margin-bottom: 12px;
+      display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+      font-size: 11.5px; color: #cbd5e1;
+    }
+    .preview-term { font-family: ui-monospace, monospace; color: #7dd3fc; line-height: 1.45; }
+    .preview-diagram { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .node-box {
+      padding: 5px 9px; border-radius: 7px; border: 1px solid rgba(129,140,248,0.55);
+      background: rgba(129,140,248,0.14); color: #e0e7ff; font-size: 11px; font-family: ui-monospace, monospace;
+    }
+    .preview-frames { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; height: 100%; }
+    .frame-box {
+      border: 1px dashed rgba(56,189,248,0.45); border-radius: 8px;
+      display: grid; place-items: center; color: #93c5fd; font-size: 11px;
+    }
+
+    /* Profile & Timeline */
+    .about-grid { display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; } }
+    .portrait-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px 14px; text-align: center;
+    }
+    .portrait-avatar {
+      width: 92px; height: 92px; margin: 0 auto 12px; border-radius: 22px;
+      display: grid; place-items: center; font-size: 32px; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #04101c;
+    }
+    .timeline-item {
+      position: relative; padding: 16px 18px 16px 22px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .timeline-item::before {
+      content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px;
+      border-radius: 999px; background: linear-gradient(var(--accent), var(--accent-2));
+    }
+
+    /* Canvases & Socials */
+    canvas.wire-box { width: 100%; height: 270px; border-radius: 12px; background: #050913; border: 1px solid var(--border); display: block; }
+    .social-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     .social-link {
       display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px;
       border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2);
-      color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px;
+      color: var(--text); text-decoration: none; font-weight: 600; font-size: 13.5px;
     }
     .social-link:hover { border-color: var(--accent); }
+
+    /* Modals */
     .modal-backdrop {
-      display: none; position: fixed; inset: 0; z-index: 60;
-      background: rgba(2, 6, 23, 0.82); padding: 20px; align-items: center; justify-content: center;
+      display: none; position: fixed; inset: 0; z-index: 70;
+      background: rgba(2, 6, 23, 0.84); padding: 20px; align-items: center; justify-content: center;
     }
     .modal-backdrop.open { display: flex; }
     .modal-panel {
-      width: 100%; max-width: 820px; max-height: 90vh; overflow: auto;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+      width: 100%; max-width: 860px; max-height: 90vh; overflow: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
     }
     .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
-    .demo-canvas { width: 100%; height: 220px; border-radius: 10px; background: #050913; border: 1px solid var(--border); display: block; }
+    .demo-canvas { width: 100%; height: 230px; border-radius: 10px; background: #050913; border: 1px solid var(--border); display: block; }
     .ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .ctrl-btn {
       padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-size: 13px; cursor: pointer; user-select: none;
+      background: var(--surface-2); color: var(--text); font-size: 12.5px; cursor: pointer; user-select: none;
     }
-    .cv-paper { background: #ffffff; color: #0f172a; padding: 28px; border-radius: 10px; }
+    .ctrl-btn:hover { border-color: var(--accent); }
+    .cv-paper { background: #ffffff; color: #0f172a; padding: 30px; border-radius: 12px; }
     .cv-paper h2 { margin: 0 0 4px; }
     .cv-paper h3 { margin: 16px 0 6px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; font-size: 15px; }
     .cmd-list button {
@@ -136,8 +213,35 @@
       border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2);
       color: var(--text); cursor: pointer; display: flex; justify-content: space-between;
     }
+
+    /* Floating HCI Notes Dock */
+    .hci-dock { position: fixed; right: 20px; bottom: 20px; z-index: 50; }
+    .hci-toggle {
+      padding: 9px 14px; border-radius: 999px; border: 1px solid var(--accent);
+      background: var(--surface); color: var(--accent); font-weight: 700; font-size: 12.5px; cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+    }
+    .hci-drawer {
+      display: none; width: 310px; margin-bottom: 10px; padding: 16px;
+      border-radius: 14px; background: var(--surface); border: 1px solid var(--border);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45); font-size: 12.5px;
+    }
+    .hci-dock.open .hci-drawer { display: block; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); background: var(--surface);
+      padding: 28px 24px; margin-top: 48px;
+    }
+    .footer-inner {
+      max-width: 1140px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; font-size: 13px;
+    }
+    footer a { display: block; color: var(--muted); text-decoration: none; margin: 5px 0; }
+    footer a:hover { color: var(--accent); }
+
     .toast {
-      position: fixed; right: 20px; bottom: 20px; z-index: 80;
+      position: fixed; left: 20px; bottom: 20px; z-index: 90;
       background: var(--surface); border: 1px solid var(--accent); color: var(--text);
       padding: 10px 14px; border-radius: 10px; font-size: 13px; display: none;
     }
@@ -149,27 +253,14 @@
 
     /* Clean CV-only print rules */
     @media print {
-      body > *:not(#cv-modal) {
-        display: none !important;
-      }
+      body > *:not(#cv-modal) { display: none !important; }
       body.print-cv-active #cv-modal {
-        display: block !important;
-        position: static !important;
-        inset: auto !important;
-        background: #ffffff !important;
-        color: #0f172a !important;
-        padding: 0 !important;
-        overflow: visible !important;
+        display: block !important; position: static !important; inset: auto !important;
+        background: #ffffff !important; color: #0f172a !important; padding: 0 !important; overflow: visible !important;
       }
       body.print-cv-active #cv-modal .no-print,
-      body.print-cv-active #cv-modal button {
-        display: none !important;
-      }
-      body.print-cv-active .cv-paper {
-        box-shadow: none !important;
-        border: none !important;
-        padding: 0 !important;
-      }
+      body.print-cv-active #cv-modal button { display: none !important; }
+      body.print-cv-active .cv-paper { box-shadow: none !important; border: none !important; padding: 0 !important; }
     }
   </style>
 </head>
@@ -201,11 +292,56 @@
 
   <main id="app"></main>
 
-  <!-- Case Study & Interactive Demo Modal -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Edmond Chen Qian Liang</strong>
+        <p style="color:var(--muted);margin:6px 0 0;">BITM (S1G1) · FTMK, Universiti Teknikal Malaysia Melaka (UTeM).</p>
+      </div>
+      <div>
+        <strong>Pages</strong>
+        <a href="#/home">Home</a>
+        <a href="#/about">About &amp; Qualities</a>
+        <a href="#/academic">Academic &amp; Toolkit</a>
+        <a href="#/contact">Contact</a>
+      </div>
+      <div>
+        <strong>Work Domains</strong>
+        <a href="#/work/software">Software &amp; Systems</a>
+        <a href="#/work/networking">Networking &amp; Linux</a>
+        <a href="#/work/creative">Creative, 3D &amp; Interactive</a>
+      </div>
+      <div>
+        <strong>Profiles</strong>
+        <a href="https://github.com/UncleLongGarChang" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/%E7%99%BD-%E5%B0%8F-489778457/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://www.cgtrader.com/" target="_blank" rel="noopener">CGTrader ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating HCI Evaluator Notes -->
+  <div class="hci-dock" id="hci-dock">
+    <div class="hci-drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong>HCI Evaluator Notes</strong>
+        <button type="button" class="ctrl-btn" onclick="toggleHciDock()">✕</button>
+      </div>
+      <ul style="margin:0;padding-left:16px;color:var(--muted);line-height:1.5;">
+        <li><strong>Structure:</strong> 7 hash-routed pages + Ctrl+K palette.</li>
+        <li><strong>Visuals:</strong> 60-30-10 palette, Dark/Light toggle, 8px rhythm.</li>
+        <li><strong>Density:</strong> Detailed vs. Quick Scan progressive disclosure.</li>
+        <li><strong>Demos:</strong> Physics side-scroller, chmod bit tool, Blender slider.</li>
+      </ul>
+    </div>
+    <button type="button" class="hci-toggle" onclick="toggleHciDock()">HCI Notes</button>
+  </div>
+
+  <!-- Case Study Modal -->
   <div id="project-modal" class="modal-backdrop" onclick="if(event.target===this)closeProjectModal()">
     <div class="modal-panel">
       <div class="modal-top">
-        <div id="pm-breadcrumb" style="color:var(--muted);font-size:13px;"></div>
+        <div id="pm-breadcrumb" class="mono" style="color:var(--muted);font-size:12.5px;"></div>
         <button type="button" class="pill-btn" onclick="closeProjectModal()">Close</button>
       </div>
       <h2 id="pm-title" style="margin:0 0 6px;"></h2>
@@ -248,14 +384,14 @@
     </div>
   </div>
 
-  <!-- Command Palette Modal -->
+  <!-- Command Palette -->
   <div id="cmd-modal" class="modal-backdrop" onclick="if(event.target===this)closeCmdPalette()">
-    <div class="modal-panel" style="max-width:540px;">
+    <div class="modal-panel" style="max-width:560px;">
       <div class="modal-top">
         <strong>Command Palette</strong>
         <button type="button" class="pill-btn" onclick="closeCmdPalette()">ESC</button>
       </div>
-      <input id="cmd-search" type="text" placeholder="Jump to a page, project, or action..." oninput="renderCmdList()" />
+      <input id="cmd-search" type="text" placeholder="Search pages, projects, or actions..." oninput="renderCmdList()" />
       <div id="cmd-list" class="cmd-list"></div>
     </div>
   </div>
@@ -269,66 +405,88 @@
       cgtrader: 'https://www.cgtrader.com/'
     };
 
+    const TOOLKIT = [
+      { name: 'C++', cat: 'Programming & DB', level: 'Core', note: 'BITU 2913 POS & Melaka Tourism stacks.' },
+      { name: 'Java', cat: 'Programming & DB', level: 'Core', note: 'BITP 3113 OOP classes & collections.' },
+      { name: 'MySQL', cat: 'Programming & DB', level: 'Core', note: 'Normalized schemas, joins & CRUD.' },
+      { name: 'Roblox Luau', cat: 'Programming & DB', level: 'Applied', note: '2D side-scroller controller mechanics.' },
+      { name: 'Fedora 44 Linux', cat: 'Systems & Net', level: 'Daily', note: 'DHCPd, permissions, services & CLI.' },
+      { name: 'PowerShell', cat: 'Systems & Net', level: 'Applied', note: 'Windows tooling & local workflows.' },
+      { name: 'Subnetting & DHCP', cat: 'Systems & Net', level: 'Applied', note: 'BITS 1313 LAN & lease verification.' },
+      { name: 'Blender 3D', cat: 'Design, 3D & Web', level: 'Core', note: 'Character rigs, shape keys & shaders.' },
+      { name: 'draw.io / Mermaid', cat: 'Design, 3D & Web', level: 'Daily', note: 'UML class diagrams & flowcharts.' },
+      { name: 'Visual Paradigm', cat: 'Design, 3D & Web', level: 'Applied', note: 'ERD, conceptual & physical schemas.' },
+      { name: 'HTML / CSS / JS', cat: 'Design, 3D & Web', level: 'Core', note: 'Responsive SPA & GitHub Pages.' }
+    ];
+
     const PROJECTS = {
       gym: {
         domain: 'Software & Systems', category: 'C++', title: 'Gym Membership Management System',
         role: 'Developer & Database Designer · BITU 2913',
+        previewType: 'term', previewText: 'SELECT id, plan, status FROM members\nWHERE status = "ACTIVE";',
         problem: 'Manual member tracking causes expired plans and inconsistent billing rules.',
         solution: 'Built a C++ console system integrated with normalized MySQL tables and renewal checks.',
-        outcome: 'Reliable CRUD workflows, active member queries, and structured workshop documentation.',
+        outcome: 'Reliable CRUD workflows, active member queries, and workshop documentation.',
         widget: 'stack'
       },
       tourism: {
         domain: 'Software & Systems', category: 'C++', title: 'Melaka Tourism C++ Stack Implementations',
         role: 'Software Developer · Data Structures',
-        problem: 'Visitors needed fast undo/history navigation across Melaka attractions and itineraries.',
+        previewType: 'diagram', nodes: ['A Famosa', 'River Cruise', 'Jonker St'],
+        problem: 'Visitors needed fast undo/history navigation across Melaka attractions.',
         solution: 'Implemented array-based LIFO history and linked-list itinerary undo stacks.',
-        outcome: 'O(1) push/pop operations with clear memory ownership.',
+        outcome: 'O(1) push/pop operations with clean memory ownership.',
         widget: 'stack'
       },
       uml: {
         domain: 'Software & Systems', category: 'Java / UML', title: 'MasakGramPrompt OOP & UML Modeling',
         role: 'UML & OOP Modeler · BITP 3113',
-        problem: 'Recipe prompt workflows lacked clear class boundaries and relationship contracts.',
+        previewType: 'diagram', nodes: ['User', '1..*', 'RecipePrompt'],
+        problem: 'Recipe prompt workflows lacked clear class boundaries.',
         solution: 'Designed class diagrams, attributes, and operations in draw.io and Mermaid.',
-        outcome: 'Aligned team implementation with clean object-oriented encapsulation.',
+        outcome: 'Aligned team implementation with clean encapsulation.',
         widget: 'info'
       },
       library: {
         domain: 'Software & Systems', category: 'Database', title: 'Smart Library Database Design',
         role: 'Database Architect · Lab Submission',
+        previewType: 'diagram', nodes: ['MEMBER', 'LOAN', 'BOOK'],
         problem: 'Book loans and asset records needed strict referential integrity.',
-        solution: 'Modeled conceptual, logical, and physical schemas with foreign-key constraints.',
+        solution: 'Modeled conceptual, logical, and physical schemas with foreign keys.',
         outcome: 'Zero duplicate loan states and clear reporting queries.',
         widget: 'info'
       },
       dhcp: {
         domain: 'Networking & Linux', category: 'Fedora 44', title: 'Fedora 44 DHCP Server Configuration & Lab',
         role: 'Linux Systems Engineer · KargoLink Lab',
-        problem: 'Internal lab clients required automated IP leases, routing, and domain settings.',
-        solution: 'Configured ISC dhcpd on Fedora 44 with static interface binding and lease verification.',
-        outcome: 'Confirmed client leases and documented snapshot recovery.',
+        previewType: 'term', previewText: '[edmond@Srv-G3C ~]$ systemctl status dhcpd\nActive: active (running) · 192.168.56.20',
+        problem: 'Internal lab clients required automated IP leases and domain settings.',
+        solution: 'Configured ISC dhcpd on Fedora 44 with static interface binding.',
+        outcome: 'Confirmed client leases and snapshot recovery.',
         widget: 'chmod'
       },
       cafe: {
         domain: 'Networking & Linux', category: 'Networking', title: "Cyber Café Network Design (15' × 25')",
         role: 'Network Designer · BITS 1313',
-        problem: 'Small venue needed segmented client zones and costed switching hardware.',
-        solution: 'Planned floorplan topology, IP subnetting scheme, and hardware budget.',
+        previewType: 'diagram', nodes: ['ISP/Router', 'Switch', 'PC Zone A-B'],
+        problem: 'Small venue needed segmented client zones and costed hardware.',
+        solution: 'Planned floorplan topology, IP subnetting scheme, and budget.',
         outcome: 'Complete presentation deck and web overview.',
         widget: 'info'
       },
       linux: {
         domain: 'Networking & Linux', category: 'Security & Permissions', title: 'Linux OS Administration & Security Labs',
         role: 'System Administrator · Fedora 44 CLI',
-        problem: 'Shared directories needed controlled group access without accidental deletion.',
-        solution: 'Applied chmod 770, SGID, sticky bit, user/group policies, and process checks.',
-        outcome: 'Verified least-privilege collaboration across lab accounts.',
+        previewType: 'term', previewText: 'chmod 2770 /srv/group_lab\ndrwxrws--- SGID + sticky bit verified',
+        problem: 'Shared directories needed controlled group access without accidents.',
+        solution: 'Applied chmod 770, SGID, sticky bit, user/group policies, and checks.',
+        outcome: 'Verified least-privilege collaboration across accounts.',
         widget: 'chmod'
       },
       blender: {
         domain: 'Creative, 3D & Interactive', category: 'Blender 3D', title: '3D Character Modeling & Malay Lip-Sync',
         role: '3D Artist & Animator · Blender',
+        previewType: 'frames', frames: ['WIREFRAME RIG', 'SHADED LIP-SYNC'],
         problem: 'Dialogue clips needed readable phoneme shapes and body rigging.',
         solution: 'Built facial shape keys, armature weights, and keyed timing passes.',
         outcome: 'Expressive character animation ready for portfolio reels.',
@@ -337,40 +495,44 @@
       museum: {
         domain: 'Creative, 3D & Interactive', category: 'Web Prototype', title: 'Lembaga Muzium Negeri Sembilan Prototype',
         role: 'UI/UX Prototyper · Task A3',
+        previewType: 'frames', frames: ['EXHIBIT MAP', 'PORTAL UI'],
         problem: 'Heritage exhibits needed intuitive visual entry points.',
-        solution: 'Created screen mock-ups, content maps, and interactive portal icons.',
+        solution: 'Created screen mock-ups, content maps, and interactive icons.',
         outcome: 'Cohesive storytelling flow across cultural categories.',
         widget: 'info'
       },
       roblox: {
         domain: 'Creative, 3D & Interactive', category: 'Game Dev', title: 'Dungeon Slasher-Inspired 2D Side-Scroller Controller',
         role: 'Gameplay Scripter · Solo Prototype',
-        problem: 'Default 3D movement lacks crisp 2D platformer rolls and one-way drop-downs.',
-        solution: 'Coded state-driven movement with coyote time, jump buffering, rolls, and platform drop.',
-        outcome: 'Responsive controller prototype with collision-safe one-way platforms.',
+        previewType: 'term', previewText: 'A/D Move · S Crouch · Roll · Space Jump\nS+Space One-Way Platform Drop',
+        problem: 'Default 3D movement lacks crisp 2D platformer rolls and drop-downs.',
+        solution: 'Coded coyote time, jump buffering, rolls, and platform drop.',
+        outcome: 'Responsive controller prototype with collision-safe platforms.',
         widget: 'platformer'
       },
       badminton: {
         domain: 'Creative, 3D & Interactive', category: 'Video / Media', title: 'UTeM Badminton Players Storyboard',
         role: 'Storyboard Artist · Creative Media',
+        previewType: 'frames', frames: ['FRAME 01-02', 'FRAME 03-04'],
         problem: 'Training footage needed structured shot pacing before filming.',
-        solution: 'Mapped camera angles, transitions, and narrative beats in a shot list.',
+        solution: 'Mapped camera angles, transitions, and narrative beats.',
         outcome: 'Streamlined pre-production planning.',
         widget: 'info'
       }
     };
 
     const ROUTES = {
-      '/home': { title: 'Page 01 / 07 — Home', render: renderHome },
-      '/about': { title: 'Page 02 / 07 — About', render: renderAbout },
-      '/academic': { title: 'Page 03 / 07 — Academic', render: renderAcademic },
-      '/work/software': { title: 'Page 04 / 07 — Software & Systems', render: () => renderWork('Software & Systems', ['All', 'C++', 'Java / UML', 'Database']) },
-      '/work/networking': { title: 'Page 05 / 07 — Networking & Linux', render: () => renderWork('Networking & Linux', ['All', 'Fedora 44', 'Networking', 'Security & Permissions']) },
-      '/work/creative': { title: 'Page 06 / 07 — Creative, 3D & Interactive', render: () => renderWork('Creative, 3D & Interactive', ['All', 'Blender 3D', 'Web Prototype', 'Game Dev', 'Video / Media']) },
-      '/contact': { title: 'Page 07 / 07 — Contact', render: renderContact }
+      '/home': { code: 'PAGE 01 OF 07', title: 'Home / Hero', render: renderHome },
+      '/about': { code: 'PAGE 02 OF 07', title: 'About & Personal Qualities', render: renderAbout },
+      '/academic': { code: 'PAGE 03 OF 07', title: 'Academic History & Toolkit', render: renderAcademic },
+      '/work/software': { code: 'PAGE 04 OF 07', title: 'Work — Software & Systems', render: () => renderWork('Software & Systems', ['All', 'C++', 'Java / UML', 'Database']) },
+      '/work/networking': { code: 'PAGE 05 OF 07', title: 'Work — Networking & Linux', render: () => renderWork('Networking & Linux', ['All', 'Fedora 44', 'Networking', 'Security & Permissions']) },
+      '/work/creative': { code: 'PAGE 06 OF 07', title: 'Work — Creative, 3D & Interactive', render: () => renderWork('Creative, 3D & Interactive', ['All', 'Blender 3D', 'Web Prototype', 'Game Dev', 'Video / Media']) },
+      '/contact': { code: 'PAGE 07 OF 07', title: 'Contact & Connect', render: renderContact }
     };
 
-    let activeFilter = 'All';
+    let activeWorkFilter = 'All';
+    let activeSkillFilter = 'All';
     let heroWireframe = true;
     let platformerCleanup = null;
 
@@ -381,34 +543,44 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
     }
-
-    function toggleWorkDropdown(e) {
-      e.stopPropagation();
-      document.getElementById('work-dropdown').classList.toggle('open');
-    }
+    function toggleWorkDropdown(e) { e.stopPropagation(); document.getElementById('work-dropdown').classList.toggle('open'); }
     document.addEventListener('click', () => document.getElementById('work-dropdown')?.classList.remove('open'));
-
+    function toggleHciDock() { document.getElementById('hci-dock').classList.toggle('open'); }
     function toggleTheme() { document.body.classList.toggle('light'); }
     function toggleDensity() {
       const isQuick = document.body.classList.toggle('quick-scan');
       document.getElementById('density-btn').textContent = isQuick ? 'Quick Scan' : 'Detailed';
     }
-
-    function getRoute() {
-      const hash = location.hash.replace(/^#/, '') || '/home';
-      return ROUTES[hash] ? hash : '/home';
-    }
+    function getRoute() { const h = location.hash.replace(/^#/, '') || '/home'; return ROUTES[h] ? h : '/home'; }
 
     function navigate() {
       if (platformerCleanup) { platformerCleanup(); platformerCleanup = null; }
       const route = getRoute();
-      activeFilter = 'All';
-      document.querySelectorAll('nav a[data-route]').forEach(a => {
-        a.classList.toggle('active', a.dataset.route === route);
-      });
-      const app = document.getElementById('app');
-      app.innerHTML = `<div class="page-meta"><span>${ROUTES[route].title}</span><span>UTeM BITM S1G1 · HCI Portfolio</span></div>` + ROUTES[route].render();
+      activeWorkFilter = 'All';
+      document.querySelectorAll('nav a[data-route]').forEach(a => a.classList.toggle('active', a.dataset.route === route));
+      const r = ROUTES[route];
+      document.getElementById('app').innerHTML =
+        `<div class="page-meta"><span>Home / ${r.title}</span><span class="page-badge">${r.code}</span></div>` + r.render();
       if (route === '/home') startHeroCanvas();
+    }
+
+    function cardPreviewHtml(p) {
+      if (p.previewType === 'term') return `<div class="card-preview"><pre class="preview-term" style="margin:0;">${p.previewText}</pre></div>`;
+      if (p.previewType === 'frames') return `<div class="card-preview"><div class="preview-frames">${p.frames.map(f => `<div class="frame-box">${f}</div>`).join('')}</div></div>`;
+      return `<div class="card-preview"><div class="preview-diagram">${(p.nodes || []).map((n, i) => `<span class="node-box">${n}</span>${i < p.nodes.length - 1 ? '<span style="color:var(--accent);">→</span>' : ''}`).join('')}</div></div>`;
+    }
+
+    function projectCard(id, p) {
+      return `
+        <article class="card" style="margin:0;">
+          ${cardPreviewHtml(p)}
+          <span class="tag">${p.category}</span>
+          <h3 style="margin:6px 0 4px;">${p.title}</h3>
+          <div style="color:var(--muted);font-size:12.5px;margin-bottom:10px;">${p.role}</div>
+          <p class="card-body-copy" style="color:var(--muted);font-size:13.5px;margin:0 0 14px;">${p.solution}</p>
+          <button type="button" class="primary-btn" onclick="openProjectModal('${id}')">Inspect Case Study →</button>
+        </article>
+      `;
     }
 
     function renderHome() {
@@ -416,12 +588,12 @@
       return `
         <section class="card hero">
           <div>
-            <span class="tag">Open for Internships &amp; Collaborations</span>
+            <span class="tag" style="color:var(--success);border-color:color-mix(in srgb,var(--success) 40%,transparent);">● Open for Internships &amp; Collaborations</span>
             <h1>Edmond Chen Qian Liang</h1>
-            <p style="color:var(--muted);">BITM Student at UTeM — Building Software Systems, Linux Infrastructure &amp; 3D Interactive Media.</p>
+            <p style="color:var(--muted);font-size:15px;">BITM Student at UTeM — Building Software Systems, Linux Infrastructure &amp; 3D Interactive Media.</p>
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
-              <a class="primary-btn" style="text-decoration:none;" href="#/work/software">Explore Work →</a>
-              <button type="button" class="pill-btn" onclick="openCvModal()">Preview CV</button>
+              <a class="primary-btn" href="#/work/software">Explore Work →</a>
+              <button type="button" class="pill-btn" style="padding:9px 14px;border-radius:9px;" onclick="openCvModal()">Preview CV</button>
               <a class="social-link" href="#/contact">Get in Touch</a>
             </div>
             <div class="stats">
@@ -438,7 +610,10 @@
             </div>
           </div>
         </section>
-        <h2 style="margin:24px 0 12px;">Selected Work Across 3 Domains</h2>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px;">
+          <h2 style="margin:0;">Selected Highlights Across 3 Domains</h2>
+          <a href="#/work/software" style="color:var(--accent);text-decoration:none;font-size:13.5px;">View All Work →</a>
+        </div>
         <div class="grid-3">${featured}</div>
       `;
     }
@@ -446,74 +621,96 @@
     function renderAbout() {
       return `
         <section class="card">
-          <span class="tag">About Me</span>
-          <h1 style="font-size:32px;">Bridging Code, Systems &amp; 3D Visual Craft</h1>
-          <p class="card-body-copy" style="color:var(--muted);">BITM (S1G1) undergraduate at FTMK, UTeM (Seremban / Melaka, Malaysia), combining C++/MySQL systems work, Fedora 44 administration, and Blender character animation.</p>
-          <div class="grid-2" style="margin-top:16px;">
-            <div class="stat"><strong>Analytical Problem Solver</strong><span style="color:var(--muted);font-size:13px;">Translates ERDs, business rules, and CLI logs into working builds.</span></div>
-            <div class="stat"><strong>Confident Communicator</strong><span style="color:var(--muted);font-size:13px;">Bahasa Melayu debate experience and structured technical demos.</span></div>
-            <div class="stat"><strong>Classical Guitar</strong><span style="color:var(--muted);font-size:13px;">Sight-reading and fingerstyle precision (e.g., Mauro Giuliani).</span></div>
-            <div class="stat"><strong>Strength &amp; Consistency</strong><span style="color:var(--muted);font-size:13px;">Disciplined Mon/Wed/Fri training routines.</span></div>
+          <div class="about-grid">
+            <div class="portrait-card">
+              <div class="portrait-avatar">EC</div>
+              <strong>Edmond Chen</strong>
+              <div style="color:var(--muted);font-size:12px;margin-top:4px;">BITM S1G1 · FTMK UTeM</div>
+              <div class="tag" style="margin-top:10px;">Seremban / Melaka</div>
+            </div>
+            <div>
+              <span class="tag">About Me</span>
+              <h1 style="font-size:32px;margin-top:4px;">Bridging Code, Systems &amp; 3D Visual Craft</h1>
+              <p class="card-body-copy" style="color:var(--muted);">I enjoy working across the full stack of computing—from translating business rules into C++/MySQL systems and configuring Fedora 44 Linux networks to rigging 3D characters in Blender.</p>
+              <div class="grid-2" style="margin-top:14px;">
+                <div class="stat"><strong>Analytical Problem Solver</strong><span style="color:var(--muted);font-size:13px;">ERDs, business rules, C++/MySQL &amp; CLI logs.</span></div>
+                <div class="stat"><strong>Collaborative Team Player</strong><span style="color:var(--muted);font-size:13px;">Multi-person OOP, UML &amp; networking labs.</span></div>
+                <div class="stat"><strong>Confident Communicator</strong><span style="color:var(--muted);font-size:13px;">Bahasa Melayu debate speech &amp; technical demos.</span></div>
+                <div class="stat"><strong>Beyond the Screen</strong><span style="color:var(--muted);font-size:13px;">Classical guitar (Giuliani) &amp; Mon/Wed/Fri training.</span></div>
+              </div>
+            </div>
           </div>
         </section>
       `;
     }
 
     function renderAcademic() {
+      const cats = ['All', 'Programming & DB', 'Systems & Net', 'Design, 3D & Web'];
+      const filtered = TOOLKIT.filter(t => activeSkillFilter === 'All' || t.cat === activeSkillFilter);
       return `
         <section class="card">
           <h1 style="font-size:30px;margin-top:0;">Academic History</h1>
-          <div class="card" style="background:var(--surface-2);">
+          <div class="timeline-item">
             <div style="display:flex;justify-content:space-between;gap:12px;"><strong>Universiti Teknikal Malaysia Melaka (UTeM)</strong><span class="tag">Current · BITM S1G1</span></div>
-            <p class="card-body-copy" style="color:var(--muted);margin:6px 0 0;">FTMK — Coursework in HCI, OOP (Java), Data Structures (C++), Database Design, Networking, and Linux OS.</p>
+            <div style="color:var(--muted);font-size:13px;">Faculty of Information and Communication Technology (FTMK)</div>
+            <div class="chip-row">
+              <span class="chip">BITU 2913 Workshop 1</span><span class="chip">BITP 3113 OOP</span>
+              <span class="chip">BITS 1313 Networking</span><span class="chip">BITM2313 HCI</span>
+              <span class="chip">Linux OS Admin</span><span class="chip">Database Design</span>
+              <span class="chip">C++ Data Structures</span><span class="chip">Blender 3D</span>
+            </div>
           </div>
-          <div class="card" style="background:var(--surface-2);">
+          <div class="timeline-item">
             <div style="display:flex;justify-content:space-between;gap:12px;"><strong>STPM (Pre-University Studies)</strong><span class="tag">Pre-University (STPM)</span></div>
             <p class="card-body-copy" style="color:var(--muted);margin:6px 0 0;">Completed pre-university studies including Mathematics (T) prior to UTeM.</p>
           </div>
-          <div class="card" style="background:var(--surface-2);">
+          <div class="timeline-item">
             <div style="display:flex;justify-content:space-between;gap:12px;"><strong>SMK Methodist ACS(M) (2018–2023)</strong><span class="tag">SPM</span></div>
             <p class="card-body-copy" style="color:var(--muted);margin:6px 0 0;">Secondary education prior to pre-university studies.</p>
           </div>
-          <div class="card" style="background:var(--surface-2);">
+          <div class="timeline-item" style="margin-bottom:0;">
             <div style="display:flex;justify-content:space-between;gap:12px;"><strong>SJK(C) San Min (2012–2017)</strong><span class="tag">UPSR: 4A</span></div>
             <p class="card-body-copy" style="color:var(--muted);margin:6px 0 0;">Primary education foundations.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <h2 style="margin:0;">Technical Toolkit Matrix</h2>
+            <div class="filter-row" style="margin:0;">
+              ${cats.map(c => `<button type="button" class="filter-btn ${activeSkillFilter === c ? 'active' : ''}" onclick="activeSkillFilter='${c}';navigate();">${c}</button>`).join('')}
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:14px;">
+            ${filtered.map(t => `
+              <div class="stat">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${t.name}</strong><span class="tag" style="margin:0;">${t.level}</span></div>
+                <span style="color:var(--muted);font-size:12.5px;display:block;margin-top:6px;">${t.note}</span>
+              </div>
+            `).join('')}
           </div>
         </section>
       `;
     }
 
     function renderWork(domain, filters) {
-      const items = Object.entries(PROJECTS).filter(([, p]) => p.domain === domain && (activeFilter === 'All' || p.category === activeFilter));
-      const filterHtml = filters.map(f => `<button type="button" class="filter-btn ${activeFilter === f ? 'active' : ''}" onclick="setFilter('${f}')">${f}</button>`).join('');
+      const items = Object.entries(PROJECTS).filter(([, p]) => p.domain === domain && (activeWorkFilter === 'All' || p.category === activeWorkFilter));
       return `
         <section class="card">
           <span class="tag">${domain}</span>
-          <h1 style="font-size:32px;margin-top:6px;">${domain}</h1>
-          <div class="filter-row">${filterHtml}</div>
+          <h1 style="font-size:32px;margin-top:4px;">${domain}</h1>
+          <div class="filter-row">
+            ${filters.map(f => `<button type="button" class="filter-btn ${activeWorkFilter === f ? 'active' : ''}" onclick="activeWorkFilter='${f}';rerenderWork();">${f}</button>`).join('')}
+          </div>
           <div class="grid-2">${items.map(([id, p]) => projectCard(id, p)).join('')}</div>
         </section>
       `;
     }
-
-    function setFilter(f) {
-      activeFilter = f;
+    function rerenderWork() {
       const route = getRoute();
       const app = document.getElementById('app');
       const meta = app.firstElementChild.outerHTML;
       app.innerHTML = meta + ROUTES[route].render();
-    }
-
-    function projectCard(id, p) {
-      return `
-        <article class="card" style="margin:0;">
-          <span class="tag">${p.category}</span>
-          <h3 style="margin:10px 0 6px;">${p.title}</h3>
-          <div style="color:var(--muted);font-size:13px;margin-bottom:10px;">${p.role}</div>
-          <p class="card-body-copy" style="color:var(--muted);font-size:14px;">${p.solution}</p>
-          <button type="button" class="primary-btn" onclick="openProjectModal('${id}')">Open Case Study &amp; Demo →</button>
-        </article>
-      `;
     }
 
     function renderContact() {
@@ -522,6 +719,7 @@
           <div class="card">
             <h1 style="font-size:28px;margin-top:0;">Contact &amp; Profiles</h1>
             <p style="color:var(--muted);">Email: <strong>legendaryedmond69@gmail.com</strong></p>
+            <p style="color:var(--muted);font-size:13px;">Location: Seremban, Negeri Sembilan / Melaka, Malaysia</p>
             <div class="social-row">
               <a class="social-link" href="${PROFILE_LINKS.github}" target="_blank" rel="noopener">GitHub ↗</a>
               <a class="social-link" href="${PROFILE_LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -538,12 +736,7 @@
         </section>
       `;
     }
-
-    function submitContact(e) {
-      e.preventDefault();
-      e.target.reset();
-      showToast('Message validated & sent (demo feedback)');
-    }
+    function submitContact(e) { e.preventDefault(); e.target.reset(); showToast('Message validated & sent (demo feedback)'); }
 
     function openProjectModal(id) {
       const p = PROJECTS[id];
@@ -567,35 +760,38 @@
             <button type="button" class="ctrl-btn" id="drop-btn">S+Space (Drop)</button>
             <button type="button" class="ctrl-btn" id="roll-l-btn">Roll L</button>
             <button type="button" class="ctrl-btn" id="roll-r-btn">Roll R</button>
+            <button type="button" class="ctrl-btn" id="reset-btn">Reset</button>
           </div>
         `;
         startPlatformer();
       } else if (p.widget === 'chmod') {
         box.innerHTML = `
-          <strong>Interactive chmod Calculator</strong>
+          <strong>Interactive chmod Bit Calculator</strong>
           <div class="ctrl-row">
-            <button type="button" class="ctrl-btn" onclick="document.getElementById('chmod-out').textContent='chmod 770 (rwxrwx---)'">770</button>
-            <button type="button" class="ctrl-btn" onclick="document.getElementById('chmod-out').textContent='chmod 2770 (rwxrws--- SGID)'">2770</button>
-            <button type="button" class="ctrl-btn" onclick="document.getElementById('chmod-out').textContent='chmod 1777 (rwxrwxrwt Sticky)'">1777</button>
+            <button type="button" class="ctrl-btn" onclick="document.getElementById('chmod-out').textContent='770 → rwxrwx--- (Owner/Group RWX, Others none)'">770</button>
+            <button type="button" class="ctrl-btn" onclick="document.getElementById('chmod-out').textContent='2770 → rwxrws--- (SGID active for shared lab folder)'">2770</button>
+            <button type="button" class="ctrl-btn" onclick="document.getElementById('chmod-out').textContent='1777 → rwxrwxrwt (Sticky bit protects files)'">1777</button>
           </div>
-          <p id="chmod-out" style="font-family:monospace;margin:10px 0 0;">chmod 2770 (rwxrws--- SGID)</p>
+          <p id="chmod-out" class="mono" style="margin:10px 0 0;color:var(--accent);">2770 → rwxrws--- (SGID active for shared lab folder)</p>
         `;
       } else if (p.widget === 'blender') {
         box.innerHTML = `
-          <strong>Lip-Sync Phoneme Inspector</strong>
+          <strong>Lip-Sync &amp; Viewport Inspector</strong>
+          <label style="display:block;font-size:12.5px;color:var(--muted);margin-top:8px;">Wireframe ↔ Shaded Blend</label>
+          <input type="range" min="0" max="100" value="50" oninput="document.getElementById('blend-lbl').textContent='Viewport Blend: '+this.value+'% Shaded'" />
+          <div id="blend-lbl" class="mono" style="font-size:12px;color:var(--accent);margin-bottom:8px;">Viewport Blend: 50% Shaded</div>
           <div class="ctrl-row">
-            <button type="button" class="ctrl-btn" onclick="document.getElementById('ph-out').textContent='Shape Key: A / AA (Jaw Open 0.85)'">A / AA</button>
-            <button type="button" class="ctrl-btn" onclick="document.getElementById('ph-out').textContent='Shape Key: EE / I (Spread 0.70)'">EE / I</button>
-            <button type="button" class="ctrl-btn" onclick="document.getElementById('ph-out').textContent='Shape Key: OO / U (Purse 0.90)'">OO / U</button>
+            <button type="button" class="ctrl-btn" onclick="document.getElementById('ph-out').textContent='Phoneme A/AA — Jaw 0.85'">A / AA</button>
+            <button type="button" class="ctrl-btn" onclick="document.getElementById('ph-out').textContent='Phoneme EE/I — Lip Spread 0.70'">EE / I</button>
+            <button type="button" class="ctrl-btn" onclick="document.getElementById('ph-out').textContent='Phoneme OO/U — Purse 0.90'">OO / U</button>
           </div>
-          <p id="ph-out" style="margin:10px 0 0;color:var(--muted);">Shape Key: A / AA (Jaw Open 0.85)</p>
+          <p id="ph-out" style="margin:10px 0 0;color:var(--muted);">Phoneme A/AA — Jaw 0.85</p>
         `;
       } else {
-        box.innerHTML = `<span style="color:var(--muted);font-size:13px;">Verified deliverable included in UTeM coursework &amp; portfolio report.</span>`;
+        box.innerHTML = `<span style="color:var(--muted);font-size:13px;">Verified deliverable documented in UTeM coursework &amp; portfolio report.</span>`;
       }
       document.getElementById('project-modal').classList.add('open');
     }
-
     function closeProjectModal() {
       if (platformerCleanup) { platformerCleanup(); platformerCleanup = null; }
       document.getElementById('project-modal').classList.remove('open');
@@ -605,18 +801,28 @@
       const canvas = document.getElementById('plat-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      canvas.width = 720; canvas.height = 220;
-      const floorY = 192;
-      const plat = { x: 190, y: 132, w: 280, h: 12 };
-      const player = { x: 250, y: plat.y, w: 26, h: 38, vx: 0, vy: 0, grounded: false, dropTimer: 0, rollTimer: 0, crouch: false };
+      canvas.width = 760; canvas.height = 230;
+      const floorY = 198;
+      const plat = { x: 200, y: 136, w: 300, h: 12 };
+      const ghosts = [];
+      const player = {
+        x: 260, y: plat.y, w: 26, h: 38, vx: 0, vy: 0,
+        grounded: false, coyote: 0, jumpBuffer: 0, dropTimer: 0, rollTimer: 0, crouch: false
+      };
       const keys = {};
+      const resetPlayer = () => {
+        player.x = 260; player.y = plat.y; player.vx = 0; player.vy = 0;
+        player.coyote = 0; player.jumpBuffer = 0; player.dropTimer = 0; player.rollTimer = 0;
+      };
 
       const onKeyDown = e => {
         keys[e.code] = true;
-        if (e.code === 'Space' && keys['KeyS']) { player.dropTimer = 0.25; player.grounded = false; }
-        else if (e.code === 'Space' && player.grounded) { player.vy = -420; player.grounded = false; }
-        if (keys['KeyS'] && e.code === 'KeyA' && player.rollTimer <= 0) { player.rollTimer = 0.28; player.vx = -340; }
-        if (keys['KeyS'] && e.code === 'KeyD' && player.rollTimer <= 0) { player.rollTimer = 0.28; player.vx = 340; }
+        if (e.code === 'Space') {
+          if (keys['KeyS']) { player.dropTimer = 0.25; player.grounded = false; }
+          else { player.jumpBuffer = 0.14; }
+        }
+        if (keys['KeyS'] && e.code === 'KeyA' && player.rollTimer <= 0) { player.rollTimer = 0.28; player.vx = -350; }
+        if (keys['KeyS'] && e.code === 'KeyD' && player.rollTimer <= 0) { player.rollTimer = 0.28; player.vx = 350; }
       };
       const onKeyUp = e => { keys[e.code] = false; };
       window.addEventListener('keydown', onKeyDown);
@@ -628,40 +834,55 @@
         btn.onpointerup = btn.onpointerleave = () => onKeyUp({ code: k });
       });
       document.getElementById('drop-btn').onclick = () => { player.dropTimer = 0.25; player.grounded = false; };
-      document.getElementById('roll-l-btn').onclick = () => { player.rollTimer = 0.28; player.vx = -340; };
-      document.getElementById('roll-r-btn').onclick = () => { player.rollTimer = 0.28; player.vx = 340; };
+      document.getElementById('roll-l-btn').onclick = () => { player.rollTimer = 0.28; player.vx = -350; };
+      document.getElementById('roll-r-btn').onclick = () => { player.rollTimer = 0.28; player.vx = 350; };
+      document.getElementById('reset-btn').onclick = resetPlayer;
 
       let last = performance.now(), rafId = 0;
       function loop(now) {
         const dt = Math.min(0.033, (now - last) / 1000);
         last = now;
         if (player.dropTimer > 0) player.dropTimer -= dt;
+        if (player.jumpBuffer > 0) player.jumpBuffer -= dt;
         if (player.rollTimer > 0) {
           player.rollTimer -= dt;
+          ghosts.push({ x: player.x, y: player.y, h: 24, alpha: 0.45 });
         } else {
           player.crouch = !!keys['KeyS'];
           const move = (keys['KeyD'] ? 1 : 0) - (keys['KeyA'] ? 1 : 0);
-          player.vx = move * 210;
+          player.vx = move * 220;
         }
-        player.vy += 1100 * dt;
+        if (player.coyote > 0 && player.jumpBuffer > 0) {
+          player.vy = -430; player.grounded = false; player.coyote = 0; player.jumpBuffer = 0;
+        }
+        player.vy += 1120 * dt;
         const prevY = player.y;
         player.x = Math.max(12, Math.min(canvas.width - player.w - 12, player.x + player.vx * dt));
         player.y += player.vy * dt;
 
         const h = player.crouch || player.rollTimer > 0 ? 24 : 38;
+        let surface = 'AIR';
         player.grounded = false;
         const overlapsX = player.x + player.w > plat.x && player.x < plat.x + plat.w;
         if (player.dropTimer <= 0 && player.vy >= 0 && overlapsX && prevY <= plat.y + 4 && player.y >= plat.y) {
-          player.y = plat.y; player.vy = 0; player.grounded = true;
+          player.y = plat.y; player.vy = 0; player.grounded = true; surface = 'PLATFORM';
         }
-        if (player.y >= floorY) { player.y = floorY; player.vy = 0; player.grounded = true; }
+        if (player.y >= floorY) { player.y = floorY; player.vy = 0; player.grounded = true; surface = 'FLOOR'; }
+        if (player.grounded) player.coyote = 0.12; else player.coyote = Math.max(0, player.coyote - dt);
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#334155'; ctx.fillRect(0, floorY, canvas.width, 28);
+        ctx.fillStyle = '#334155'; ctx.fillRect(0, floorY, canvas.width, 32);
         ctx.fillStyle = '#818cf8'; ctx.fillRect(plat.x, plat.y, plat.w, plat.h);
+        for (let i = ghosts.length - 1; i >= 0; i--) {
+          const g = ghosts[i];
+          ctx.fillStyle = `rgba(56, 189, 248, ${g.alpha})`;
+          ctx.fillRect(g.x, g.y - g.h, player.w, g.h);
+          g.alpha -= dt * 1.8;
+          if (g.alpha <= 0) ghosts.splice(i, 1);
+        }
         ctx.fillStyle = '#38bdf8'; ctx.fillRect(player.x, player.y - h, player.w, h);
         ctx.fillStyle = '#e2e8f0'; ctx.font = '12px monospace';
-        ctx.fillText(`STATE: ${player.rollTimer > 0 ? 'ROLL' : player.crouch ? 'CROUCH' : player.grounded ? 'GROUND' : 'AIR'}`, 14, 24);
+        ctx.fillText(`STATE: ${player.rollTimer > 0 ? 'ROLL' : player.crouch ? 'CROUCH' : player.grounded ? 'GROUND' : 'AIR'}   SURFACE: ${surface}`, 14, 24);
         rafId = requestAnimationFrame(loop);
       }
       rafId = requestAnimationFrame(loop);
@@ -672,23 +893,23 @@
       const canvas = document.getElementById('hero-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      canvas.width = 420; canvas.height = 260;
+      canvas.width = 440; canvas.height = 270;
       const verts = [[0,1],[0.94,0.31],[0.58,0.81],[-0.58,0.81],[-0.94,0.31],[0.94,-0.31],[0.58,-0.81],[-0.58,-0.81],[-0.94,-0.31],[0,-1]];
       let t = 0;
       function draw() {
         t += 0.015;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        const cx = canvas.width / 2, cy = canvas.height / 2, r = 78;
+        const cx = canvas.width / 2, cy = canvas.height / 2, r = 82;
         const pts = verts.map(([x, y], i) => {
           const z = Math.sin(t + i) * 0.5;
           const rotX = x * Math.cos(t) - z * Math.sin(t);
           return [cx + rotX * r, cy + y * r];
         });
         ctx.strokeStyle = heroWireframe ? '#38bdf8' : '#818cf8';
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = heroWireframe ? 1.5 : 2.2;
         for (let i = 0; i < pts.length; i++) {
           for (let j = i + 1; j < pts.length; j++) {
-            if (Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]) < 125) {
+            if (Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]) < 130) {
               ctx.beginPath(); ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(pts[j][0], pts[j][1]); ctx.stroke();
             }
           }
@@ -719,8 +940,10 @@
       { label: 'Page 05: Networking & Linux', run: () => location.hash = '#/work/networking' },
       { label: 'Page 06: Creative, 3D & Interactive', run: () => location.hash = '#/work/creative' },
       { label: 'Page 07: Contact', run: () => location.hash = '#/contact' },
+      ...Object.entries(PROJECTS).map(([id, p]) => ({ label: `Project: ${p.title}`, run: () => openProjectModal(id) })),
       { label: 'Action: Preview Printable CV', run: openCvModal },
-      { label: 'Action: Toggle Theme', run: toggleTheme }
+      { label: 'Action: Toggle Theme', run: toggleTheme },
+      { label: 'Action: Toggle Detailed / Quick Scan', run: toggleDensity }
     ];
 
     function openCmdPalette() {
@@ -733,13 +956,10 @@
     function closeCmdPalette() { document.getElementById('cmd-modal').classList.remove('open'); }
     function renderCmdList() {
       const q = document.getElementById('cmd-search').value.toLowerCase();
-      const list = document.getElementById('cmd-list');
-      list.innerHTML = CMD_ITEMS.filter(i => i.label.toLowerCase().includes(q))
-        .map((i, idx) => `<button type="button" data-idx="${idx}"><span>${i.label}</span><span>↵</span></button>`).join('');
       const filtered = CMD_ITEMS.filter(i => i.label.toLowerCase().includes(q));
-      list.querySelectorAll('button').forEach((btn, idx) => {
-        btn.onclick = () => { closeCmdPalette(); filtered[idx].run(); };
-      });
+      const list = document.getElementById('cmd-list');
+      list.innerHTML = filtered.map((i, idx) => `<button type="button" data-idx="${idx}"><span>${i.label}</span><span>↵</span></button>`).join('');
+      list.querySelectorAll('button').forEach((btn, idx) => { btn.onclick = () => { closeCmdPalette(); filtered[idx].run(); }; });
     }
 
     window.addEventListener('keydown', e => {
