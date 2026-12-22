@@ -1,4 +1,478 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edmond Chen Qian Liang — Digital Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    body.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-right: 16px;
+      font-size: 14px;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--accent);
+      color: #08121e;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+    }
+    main {
+      max-width: 960px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .links a {
+      display: inline-block;
+      margin-right: 10px;
+      margin-top: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      max-height: 90vh;
+      overflow: auto;
+    }
+    .cv-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 28px;
+      border-radius: 10px;
+    }
+    .cv-sheet h2, .cv-sheet h3 { margin: 0 0 8px; }
+    .cv-sheet p { margin: 4px 0 12px; font-size: 14px; }
+
+    /* Print ONLY the CV modal cleanly */
+    @media print {
+      body > *:not(#cv-modal) {
+        display: none !important;
+      }
+      body.print-cv-active #cv-modal {
+        display: block !important;
+        position: static !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      body.print-cv-active #cv-modal .no-print {
+        display: none !important;
+      }
+      body.print-cv-active .cv-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Edmond Chen Qian Liang</strong>
+    <nav>
+      <a href="#/home">Home</a>
+      <a href="#/about">About</a>
+      <a href="#/academic">Academic</a>
+      <a href="#/contact">Contact</a>
+      <button type="button" class="secondary" onclick="openCvModal()">Preview CV</button>
+      <button type="button" class="secondary" onclick="document.body.classList.toggle('light')">Theme</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="card">
+      <h1>BITM (S1G1) Student — Software, Linux &amp; 3D Media</h1>
+      <p>Live portfolio hosted on GitHub Pages for UTeM HCI coursework and internship applications.</p>
+      <div class="links">
+        <a href="https://github.com/UncleLongGarChang" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/%E7%99%BD-%E5%B0%8F-489778457/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.cgtrader.com/" target="_blank" rel="noopener">CGTrader</a>
+      </div>
+    </section>
+
+    <section id="academic" class="card">
+      <div class="row">
+        <h2 style="margin:0;">Academic History</h2>
+        <span class="tag">UTeM BITM S1G1</span>
+      </div>
+      <div class="card" style="margin-top:14px;">
+        <div class="row">
+          <strong>STPM (Pre-University Studies)</strong>
+          <span class="tag">Pre-University (STPM)</span>
+        </div>
+        <p style="color:var(--muted); margin:6px 0 0;">Completed pre-university studies including Mathematics (T) prior to UTeM.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="cv-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cv-title">
+    <div class="modal-card">
+      <div class="row no-print" style="margin-bottom:16px;">
+        <strong id="cv-title">Printable CV Preview</strong>
+        <div>
+          <button type="button" onclick="triggerPrintCv()">Print / Save PDF</button>
+          <button type="button" class="secondary" onclick="closeCvModal()">Close</button>
+        </div>
+      </div>
+      <div class="cv-sheet">
+        <h2>Edmond Chen Qian Liang</h2>
+        <p>BITM (S1G1) · FTMK, Universiti Teknikal Malaysia Melaka (UTeM)</p>
+        <h3>Education</h3>
+        <p><strong>UTeM:</strong> Bachelor of Computer Science (Interactive Media) with Honours (BITM S1G1)</p>
+        <p><strong>Pre-University (STPM):</strong> Mathematics (T) coursework</p>
+        <h3>Selected Work</h3>
+        <p>Gym Membership Management System (C++, MySQL), Melaka Tourism Stacks, Cyber Café Network Design (BITS 1313), Fedora 44 DHCP Lab, Blender 3D Lip-Sync Rig.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openCvModal() {
+      document.getElementById('cv-modal').classList.add('open');
+    }
+    function closeCvModal() {
+      document.body.classList.remove('print-cv-active');
+      document.getElementById('cv-modal').classList.remove('open');
+    }
+    function triggerPrintCv() {
+      const modal = document.getElementById('cv-modal');
+      if (!modal.classList.contains('open')) modal.classList.add('open');
+      document.body.classList.add('print-cv-active');
+
+      let done = false;
+      const cleanup = () => {
+        if (done) return;
+        done = true;
+        document.body.classList.remove('print-cv-active');
+        window.removeEventListener('afterprint', cleanup);
+      };
+
+      window.addEventListener('afterprint', cleanup);
+      setTimeout(cleanup, 3000);
+      window.print();
+    }
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edmond Chen Qian Liang — Digital Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    body.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-right: 16px;
+      font-size: 14px;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--accent);
+      color: #08121e;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+    }
+    main {
+      max-width: 960px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .links a {
+      display: inline-block;
+      margin-right: 10px;
+      margin-top: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      max-height: 90vh;
+      overflow: auto;
+    }
+    .cv-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 28px;
+      border-radius: 10px;
+    }
+    .cv-sheet h2, .cv-sheet h3 { margin: 0 0 8px; }
+    .cv-sheet p { margin: 4px 0 12px; font-size: 14px; }
+
+    /* Print ONLY the CV modal cleanly */
+    @media print {
+      body > *:not(#cv-modal) {
+        display: none !important;
+      }
+      body.print-cv-active #cv-modal {
+        display: block !important;
+        position: static !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      body.print-cv-active #cv-modal .no-print {
+        display: none !important;
+      }
+      body.print-cv-active .cv-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Edmond Chen Qian Liang</strong>
+    <nav>
+      <a href="#/home">Home</a>
+      <a href="#/about">About</a>
+      <a href="#/academic">Academic</a>
+      <a href="#/contact">Contact</a>
+      <button type="button" class="secondary" onclick="openCvModal()">Preview CV</button>
+      <button type="button" class="secondary" onclick="document.body.classList.toggle('light')">Theme</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="card">
+      <h1>BITM (S1G1) Student — Software, Linux &amp; 3D Media</h1>
+      <p>Live portfolio hosted on GitHub Pages for UTeM HCI coursework and internship applications.</p>
+      <div class="links">
+        <a href="https://github.com/UncleLongGarChang" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/%E7%99%BD-%E5%B0%8F-489778457/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.cgtrader.com/" target="_blank" rel="noopener">CGTrader</a>
+      </div>
+    </section>
+
+    <section id="academic" class="card">
+      <div class="row">
+        <h2 style="margin:0;">Academic History</h2>
+        <span class="tag">UTeM BITM S1G1</span>
+      </div>
+      <div class="card" style="margin-top:14px;">
+        <div class="row">
+          <strong>STPM (Pre-University Studies)</strong>
+          <span class="tag">Pre-University (STPM)</span>
+        </div>
+        <p style="color:var(--muted); margin:6px 0 0;">Completed pre-university studies including Mathematics (T) prior to UTeM.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="cv-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cv-title">
+    <div class="modal-card">
+      <div class="row no-print" style="margin-bottom:16px;">
+        <strong id="cv-title">Printable CV Preview</strong>
+        <div>
+          <button type="button" onclick="triggerPrintCv()">Print / Save PDF</button>
+          <button type="button" class="secondary" onclick="closeCvModal()">Close</button>
+        </div>
+      </div>
+      <div class="cv-sheet">
+        <h2>Edmond Chen Qian Liang</h2>
+        <p>BITM (S1G1) · FTMK, Universiti Teknikal Malaysia Melaka (UTeM)</p>
+        <h3>Education</h3>
+        <p><strong>UTeM:</strong> Bachelor of Computer Science (Interactive Media) with Honours (BITM S1G1)</p>
+        <p><strong>Pre-University (STPM):</strong> Mathematics (T) coursework</p>
+        <h3>Selected Work</h3>
+        <p>Gym Membership Management System (C++, MySQL), Melaka Tourism Stacks, Cyber Café Network Design (BITS 1313), Fedora 44 DHCP Lab, Blender 3D Lip-Sync Rig.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openCvModal() {
+      document.getElementById('cv-modal').classList.add('open');
+    }
+    function closeCvModal() {
+      document.body.classList.remove('print-cv-active');
+      document.getElementById('cv-modal').classList.remove('open');
+    }
+    function triggerPrintCv() {
+      const modal = document.getElementById('cv-modal');
+      if (!modal.classList.contains('open')) modal.classList.add('open');
+      document.body.classList.add('print-cv-active');
+
+      let done = false;
+      const cleanup = () => {
+        if (done) return;
+        done = true;
+        document.body.classList.remove('print-cv-active');
+        window.removeEventListener('afterprint', cleanup);
+      };
+
+      window.addEventListener('afterprint', cleanup);
+      setTimeout(cleanup, 3000);
+      window.print();
+    }
+  </script>
+</body>
+</html><!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
